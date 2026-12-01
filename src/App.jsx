@@ -10,6 +10,7 @@ import Playground from './pages/playground/index';
 import Atria from './pages/atria/index';
 import NotFound from './pages/not-found/index';
 import Samsungfire from './pages/Samsungfire';
+import Heungkuk from './pages/heungkuk/index';
 
 function TitleUpdater() {
   const location = useLocation();
@@ -23,6 +24,7 @@ function TitleUpdater() {
       '/atria': 'Atria',
       '/playground': 'Play Ground',
       '/samsungfire': 'samsungfire',
+      '/heungkuk': '흥국화재',
     };
 
     const title = titleMap[location.pathname] || '페이지를 찾을 수 없습니다';
@@ -79,6 +81,7 @@ function App() {
         <Route path="/atria" element={<Atria />} />
         <Route path="/playground" element={<Playground />} />
         <Route path="/samsungfire" element={<Samsungfire />} />
+        <Route path="/heungkuk" element={<Heungkuk />} />
         <Route path="*" element={<NotFound />} />
       </Routes>
     </AuthProvider>
