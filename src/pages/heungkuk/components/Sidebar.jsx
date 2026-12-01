@@ -8,8 +8,8 @@ const BASE_MENU_SECTIONS = [
     upcoming: false,
     groups: [
       {
-        id: 'conversion_manage',
-        title: '전환 데이터 관리',
+        id: 'conversion_data',
+        title: null,
         items: [
           {
             id: 'conversion_raw',
@@ -73,7 +73,7 @@ export default function Sidebar({
     analytics: true,
     settings: true,
   });
-  const [openGroups, setOpenGroups] = useState({ conversion_manage: true });
+  const [openGroups, setOpenGroups] = useState({});
 
   const sections = canManageUsers
     ? [...BASE_MENU_SECTIONS, SETTINGS_SECTION]

@@ -326,8 +326,6 @@ export default function Heungkuk() {
               <>
                 <span>데이터 리포트</span>
                 <span className="hk-sep">/</span>
-                <span>전환 데이터 관리</span>
-                <span className="hk-sep">/</span>
                 <strong>전환 데이터 조회</strong>
               </>
             )}
