@@ -1,4 +1,4 @@
-import { useMemo } from 'react';
+import { Fragment, useMemo } from 'react';
 import {
   CONSUMER_SEGMENT_DATA,
   COHORT_REPURCHASE_DATA,
@@ -239,49 +239,51 @@ export default function ConsumerAnalysisView({
                 <th>객단가</th>
               </tr>
             </thead>
-            {channelSegments.map(ch =>
-              ch.segments.map((seg, segIdx) => (
-                <tbody key={`${ch.channel}-${seg.type}`} className="ml-tbody-group">
-                  {hasCompare && (
-                    <tr className="ml-row-prev">
-                      {segIdx === 0 && (
-                        <td rowSpan={rowSpan * ch.segments.length} className="ml-dim-cell">
+            {channelSegments.map(ch => (
+              <tbody key={ch.channel} className="ml-tbody-group">
+                {ch.segments.map((seg, segIdx) => (
+                  <Fragment key={`${ch.channel}-${seg.type}`}>
+                    {hasCompare && (
+                      <tr className="ml-row-prev">
+                        {segIdx === 0 && (
+                          <td rowSpan={rowSpan * ch.segments.length} className="ml-dim-cell">
+                            <strong>{ch.channelLabel}</strong>
+                          </td>
+                        )}
+                        <td rowSpan={rowSpan} className="ml-subdim-cell">{seg.type}</td>
+                        <td className="ml-period-cell"><span className="ml-row-tag prev">{compareShort}</span></td>
+                        <td>{formatNumber(seg.prevBuyers)}명</td>
+                        <td>{formatNumber(seg.prevOrders)}건</td>
+                        <td>{formatMoney(seg.prevRevenue)}</td>
+                        <td>{formatMoney(seg.prevAov)}</td>
+                      </tr>
+                    )}
+                    <tr className="ml-row-curr">
+                      {!hasCompare && segIdx === 0 && (
+                        <td rowSpan={ch.segments.length} className="ml-dim-cell">
                           <strong>{ch.channelLabel}</strong>
                         </td>
                       )}
-                      <td rowSpan={rowSpan} className="ml-subdim-cell">{seg.type}</td>
-                      <td className="ml-period-cell"><span className="ml-row-tag prev">{compareShort}</span></td>
-                      <td>{formatNumber(seg.prevBuyers)}명</td>
-                      <td>{formatNumber(seg.prevOrders)}건</td>
-                      <td>{formatMoney(seg.prevRevenue)}</td>
-                      <td>{formatMoney(seg.prevAov)}</td>
+                      {!hasCompare && <td className="ml-subdim-cell">{seg.type}</td>}
+                      <td className="ml-period-cell"><span className="ml-row-tag curr">당기</span></td>
+                      <td><strong>{formatNumber(seg.buyers)}명</strong></td>
+                      <td>{formatNumber(seg.orders)}건</td>
+                      <td className="ml-accent-cell"><strong>{formatMoney(seg.revenue)}</strong></td>
+                      <td>{formatMoney(seg.aov)}</td>
                     </tr>
-                  )}
-                  <tr className="ml-row-curr">
-                    {!hasCompare && segIdx === 0 && (
-                      <td rowSpan={ch.segments.length} className="ml-dim-cell">
-                        <strong>{ch.channelLabel}</strong>
-                      </td>
+                    {hasCompare && (
+                      <tr className="ml-row-diff">
+                        <td className="ml-period-cell"><span className="ml-row-tag diff">증감</span></td>
+                        <td><DeltaInline value={seg.buyersRate} /></td>
+                        <td><DeltaInline value={seg.ordersRate} /></td>
+                        <td><DeltaInline value={seg.revenueRate} /></td>
+                        <td><DeltaInline value={seg.aovRate} /></td>
+                      </tr>
                     )}
-                    {!hasCompare && <td className="ml-subdim-cell">{seg.type}</td>}
-                    <td className="ml-period-cell"><span className="ml-row-tag curr">당기</span></td>
-                    <td><strong>{formatNumber(seg.buyers)}명</strong></td>
-                    <td>{formatNumber(seg.orders)}건</td>
-                    <td className="ml-accent-cell"><strong>{formatMoney(seg.revenue)}</strong></td>
-                    <td>{formatMoney(seg.aov)}</td>
-                  </tr>
-                  {hasCompare && (
-                    <tr className="ml-row-diff">
-                      <td className="ml-period-cell"><span className="ml-row-tag diff">증감</span></td>
-                      <td><DeltaInline value={seg.buyersRate} /></td>
-                      <td><DeltaInline value={seg.ordersRate} /></td>
-                      <td><DeltaInline value={seg.revenueRate} /></td>
-                      <td><DeltaInline value={seg.aovRate} /></td>
-                    </tr>
-                  )}
-                </tbody>
-              ))
-            )}
+                  </Fragment>
+                ))}
+              </tbody>
+            ))}
           </table>
         </div>
       </section>

@@ -1080,19 +1080,23 @@
   min-width: 140px;
 }
 
-.ml-compare-table .ml-subdim-cell {
+.ml-compare-table td.ml-subdim-cell {
   vertical-align: middle;
   text-align: left;
+  padding-left: 14px;
   background: #FFFFFF;
   border-right: 1px solid #EEF2F8;
   border-bottom: 2px solid #E2EAF4;
   font-weight: 600;
+  min-width: 110px;
 }
 
-.ml-compare-table .ml-col-period,
-.ml-compare-table .ml-period-cell {
+.ml-compare-table th.ml-col-period,
+.ml-compare-table td.ml-period-cell {
   text-align: center;
-  width: 78px;
+  padding-left: 14px;
+  padding-right: 14px;
+  width: 84px;
 }
 
 .ml-compare-table .ml-tbody-total .ml-dim-cell,
