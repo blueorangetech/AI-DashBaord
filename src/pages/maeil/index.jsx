@@ -24,6 +24,10 @@ import CreativeAdView from './views/CreativeAdView';
 import IntegratedSalesView from './views/IntegratedSalesView';
 import ConsumerAnalysisView from './views/ConsumerAnalysisView';
 import AiDataChatView from './views/AiDataChatView';
+import CompetitorMonitorView from './views/CompetitorMonitorView';
+import SearchTrendView from './views/SearchTrendView';
+import UrlMonitorView from './views/UrlMonitorView';
+import AnomalyMonitorView from './views/AnomalyMonitorView';
 import ComingSoonView from './views/ComingSoonView';
 import './styles.css';
 
@@ -152,6 +156,7 @@ export default function MaeilDashboard() {
   };
 
   const isChatPage = activeView === 'ai-chat';
+  const isMonitoringPage = activeMenuItem.sectionId === 'monitoring';
   const isUpcomingPage = Boolean(activeMenuItem.upcoming);
 
   const renderView = () => {
@@ -184,6 +189,32 @@ export default function MaeilDashboard() {
             context={aiContext}
           />
         );
+      case 'mon-competitor':
+        return (
+          <CompetitorMonitorView
+            onNotify={showNotice}
+            onAskAi={handleAskAi}
+            onOpenAnomaly={() => selectMenu('mon-anomaly')}
+          />
+        );
+      case 'mon-trend':
+        return (
+          <SearchTrendView
+            onNotify={showNotice}
+            onAskAi={handleAskAi}
+            onOpenAnomaly={() => selectMenu('mon-anomaly')}
+          />
+        );
+      case 'mon-url':
+        return (
+          <UrlMonitorView
+            onNotify={showNotice}
+            onAskAi={handleAskAi}
+            onOpenAnomaly={() => selectMenu('mon-anomaly')}
+          />
+        );
+      case 'mon-anomaly':
+        return <AnomalyMonitorView onNotify={showNotice} onAskAi={handleAskAi} />;
       default:
         return <IntegratedAdView {...sharedViewProps} />;
     }
@@ -340,7 +371,7 @@ export default function MaeilDashboard() {
             </div>
           )}
 
-          {!isUpcomingPage && !isChatPage && (
+          {!isUpcomingPage && !isChatPage && !isMonitoringPage && (
             <GlobalFilterBar
               filters={filters}
               onChange={setFilters}
