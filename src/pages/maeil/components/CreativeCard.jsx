@@ -3,6 +3,7 @@ import BrandCiVisual from './BrandCiVisual';
 import MediaLogo from './MediaLogo';
 import {
   formatMoney,
+  formatMoneyCompact,
   formatNumber,
   formatPercent,
   formatRoas,
@@ -10,7 +11,7 @@ import {
   formatSignedPp,
 } from '../utils/format';
 
-// 사람인 소재리포트 3D Flip 카드 규격을 매일유업 제안 대시보드에 맞춰 확장 적용
+// 사람인 소재리포트 3D Flip 카드 규격 (1열 4개 배치 + 핵심 지표 가독성 강화)
 export default function CreativeCard({ item, hasCompare, compareShort }) {
   const [isFlipped, setIsFlipped] = useState(false);
 
@@ -32,7 +33,7 @@ export default function CreativeCard({ item, hasCompare, compareShort }) {
   return (
     <div className={`ml-creative-card ml-flip-container${isFlipped ? ' flipped' : ''}`}>
       <div className="ml-flip-inner">
-        {/* 앞면: 브랜드 CI 썸네일 + 핵심 지표 (당기 & 증감) */}
+        {/* 앞면: 브랜드 CI 썸네일 + 핵심 요약 지표 (가독성 중심) */}
         <div className="ml-flip-front">
           <div className="ml-cr-thumb" onClick={toggleFlip} title="클릭하여 상세 비교 지표 확인">
             <BrandCiVisual
@@ -40,6 +41,7 @@ export default function CreativeCard({ item, hasCompare, compareShort }) {
               brandLine={item.brandLine}
               format={item.format}
               tags={item.tags}
+              compact
             />
           </div>
 
@@ -54,59 +56,67 @@ export default function CreativeCard({ item, hasCompare, compareShort }) {
 
             <h3 className="ml-cr-title" title={item.title}>{item.title}</h3>
 
+            {/* 핵심 2대 지표 하이라이트 박스 */}
+            <div className="ml-cr-hero-grid">
+              <div className="ml-cr-hero-box">
+                <span className="ml-cr-hero-label">광고매출</span>
+                <strong className="ml-cr-hero-val">{formatMoneyCompact(item.adRevenue)}</strong>
+                <div className="ml-cr-hero-sub">
+                  {renderDelta(item.adRevenueRate) || <span className="ml-cr-delta muted">비교 없음</span>}
+                </div>
+              </div>
+              <div className="ml-cr-hero-box accent">
+                <span className="ml-cr-hero-label">ROAS</span>
+                <strong className="ml-cr-hero-val">{formatRoas(item.roas, 0)}</strong>
+                <div className="ml-cr-hero-sub">
+                  {renderDelta(item.roasPp, true) || <span className="ml-cr-delta muted">비교 없음</span>}
+                </div>
+              </div>
+            </div>
+
+            {/* 보조 핵심 4개 지표 (1행 1지표, 여백 확보) */}
             <div className="ml-cr-metrics">
               <div className="ml-cr-metric-row">
                 <span className="label">광고비</span>
                 <span className="val">
-                  {formatMoney(item.spend)}
+                  {formatMoneyCompact(item.spend)}
                   {renderDelta(item.spendRate, false, true)}
                 </span>
               </div>
               <div className="ml-cr-metric-row">
-                <span className="label">노출 / 클릭</span>
-                <span className="val">
-                  {formatNumber(item.impressions)} / {formatNumber(item.clicks)}
+                <span className="label">구매전환수</span>
+                <span className="val accent">
+                  {formatNumber(item.conversions)}건
+                  <small className="ml-cr-sub-unit">CVR {formatPercent(item.cvr, 2)}</small>
                 </span>
               </div>
               <div className="ml-cr-metric-row">
-                <span className="label">CTR / CPC</span>
+                <span className="label">CTR · CPC</span>
                 <span className="val">
                   {formatPercent(item.ctr, 2)} · {formatMoney(item.cpc)}
                 </span>
               </div>
               <div className="ml-cr-metric-row">
-                <span className="label">구매전환수 (CVR)</span>
-                <span className="val accent">
-                  {formatNumber(item.conversions)}건 ({formatPercent(item.cvr, 2)})
-                </span>
-              </div>
-              <div className="ml-cr-metric-row">
-                <span className="label">광고매출</span>
-                <span className="val accent">
-                  {formatMoney(item.adRevenue)}
-                  {renderDelta(item.adRevenueRate)}
-                </span>
-              </div>
-              <div className="ml-cr-metric-row">
-                <span className="label">ROAS / CPA</span>
-                <span className="val accent">
-                  {formatRoas(item.roas, 0)} {renderDelta(item.roasPp, true)}
+                <span className="label">CPA</span>
+                <span className="val">
+                  {formatMoney(item.cpa)}
+                  {renderDelta(item.cpaRate, false, true)}
                 </span>
               </div>
             </div>
           </div>
 
           <button type="button" className="ml-cr-footer" onClick={toggleFlip}>
-            당기·비교기 상세 지표 확인
+            당기·비교기 전체 지표 보기 (10개)
           </button>
         </div>
 
-        {/* 뒷면: 당기 vs 비교기 vs 차이 상세 비교 */}
+        {/* 뒷면: 당기 vs 비교기 vs 증감 10개 전체 지표 */}
         <div className="ml-flip-back">
           <div className="ml-back-header">
             <div>
               <h4>소재 상세 성과 비교</h4>
-              <small>{item.brand} · {item.format}</small>
+              <small>{item.brand} · {item.media}</small>
             </div>
             <button type="button" className="ml-back-close" onClick={toggleFlip} aria-label="앞면으로 돌아가기">
               ×
@@ -122,8 +132,8 @@ export default function CreativeCard({ item, hasCompare, compareShort }) {
             </div>
             <div className="ml-back-row">
               <span>광고비</span>
-              <strong>{formatMoney(item.spend)}</strong>
-              <span>{hasCompare ? formatMoney(item.prevSpend) : '—'}</span>
+              <strong>{formatMoneyCompact(item.spend)}</strong>
+              <span>{hasCompare ? formatMoneyCompact(item.prevSpend) : '—'}</span>
               <span>{renderDelta(item.spendRate, false, true) || '—'}</span>
             </div>
             <div className="ml-back-row">
@@ -170,8 +180,8 @@ export default function CreativeCard({ item, hasCompare, compareShort }) {
             </div>
             <div className="ml-back-row highlight">
               <span>광고매출</span>
-              <strong>{formatMoney(item.adRevenue)}</strong>
-              <span>{hasCompare ? formatMoney(item.prevAdRevenue) : '—'}</span>
+              <strong>{formatMoneyCompact(item.adRevenue)}</strong>
+              <span>{hasCompare ? formatMoneyCompact(item.prevAdRevenue) : '—'}</span>
               <span>{renderDelta(item.adRevenueRate) || '—'}</span>
             </div>
             <div className="ml-back-row highlight">
