@@ -10,6 +10,7 @@ import Playground from './pages/playground/index';
 import Atria from './pages/atria/index';
 import NotFound from './pages/not-found/index';
 import Samsungfire from './pages/Samsungfire';
+import Heungkuk from './pages/heungkuk/index';
 import Maeil from './pages/maeil/index';
 
 function TitleUpdater() {
@@ -24,6 +25,7 @@ function TitleUpdater() {
       '/atria': 'Atria',
       '/playground': 'Play Ground',
       '/samsungfire': 'samsungfire',
+      '/heungkuk': '흥국화재',
       '/maeil': '매일유업 통합 리포트',
     };
 
@@ -81,6 +83,7 @@ function App() {
         <Route path="/atria" element={<Atria />} />
         <Route path="/playground" element={<Playground />} />
         <Route path="/samsungfire" element={<Samsungfire />} />
+        <Route path="/heungkuk" element={<Heungkuk />} />
         <Route path="/maeil" element={<Maeil />} />
         <Route path="*" element={<NotFound />} />
       </Routes>
