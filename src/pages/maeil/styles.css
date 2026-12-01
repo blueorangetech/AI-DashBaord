@@ -1072,8 +1072,18 @@
 }
 
 /* 3행 비교표 */
-.ml-compare-table .ml-dim-cell {
+.ml-compare-table th:first-child,
+.ml-compare-table th.ml-col-center {
+  text-align: center;
+  padding-left: 14px;
+  padding-right: 14px;
+}
+
+.ml-compare-table td.ml-dim-cell {
   vertical-align: middle;
+  text-align: center;
+  padding-left: 14px;
+  padding-right: 14px;
   background: #FFFFFF;
   border-right: 1px solid #EEF2F8;
   border-bottom: 2px solid #E2EAF4;
@@ -1082,8 +1092,9 @@
 
 .ml-compare-table td.ml-subdim-cell {
   vertical-align: middle;
-  text-align: left;
+  text-align: center;
   padding-left: 14px;
+  padding-right: 14px;
   background: #FFFFFF;
   border-right: 1px solid #EEF2F8;
   border-bottom: 2px solid #E2EAF4;

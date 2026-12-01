@@ -230,8 +230,8 @@ export default function ConsumerAnalysisView({
           <table className="ml-table ml-compare-table">
             <thead>
               <tr>
-                <th>판매채널</th>
-                <th>고객군</th>
+                <th className="ml-col-center">판매채널</th>
+                <th className="ml-col-center">고객군</th>
                 <th className="ml-col-period">구분</th>
                 <th>구매자 수</th>
                 <th>주문수</th>
