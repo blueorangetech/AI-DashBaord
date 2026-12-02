@@ -1,14 +1,30 @@
 /**
  * 흥국화재 (heungkuk) BigQuery 데이터 조회 모듈
- * 기존 백엔드의 /tools/execute_sql 엔드포인트를 사용하여 heungkuk.conversion_raw 테이블을 조회합니다.
+ * 공용 구조화 쿼리 엔드포인트(/search/bigquery/query)를 통해 권한 검증 후 heungkuk.conversion_raw 테이블을 조회합니다.
  */
 
+import Cookies from 'js-cookie';
 import { mainClient } from '../../shared/api/client';
 
-const PROJECT_ID = 'my-project-carrot-407906';
 const DATASET_ID = 'heungkuk';
 const TABLE_ID = 'conversion_raw';
-const FULL_TABLE = `\`${PROJECT_ID}.${DATASET_ID}.${TABLE_ID}\``;
+const SELECT_COLUMNS = [
+  'conversion_date',
+  'conversion_time',
+  'product_name',
+  'device',
+  'type',
+  'ip',
+  'source',
+  'medium',
+  'campaign',
+  'contents',
+  'term',
+  'cpcode',
+  'agree',
+  'url',
+  'referer',
+];
 
 const DATE_PATTERN = /^\d{4}-\d{2}-\d{2}$/;
 
@@ -27,46 +43,49 @@ const toBigQueryDate = (dateStr) => {
  * @returns {Promise<Array<object>>}
  */
 export async function fetchHeungkukConversions({ startDate, endDate } = {}) {
-  const whereClauses = [];
-
-  if (startDate && endDate) {
-    const bqStart = toBigQueryDate(startDate);
-    const bqEnd = toBigQueryDate(endDate);
-    whereClauses.push(`conversion_date BETWEEN '${bqStart}' AND '${bqEnd}'`);
-  } else if (startDate) {
-    whereClauses.push(`conversion_date >= '${toBigQueryDate(startDate)}'`);
-  } else if (endDate) {
-    whereClauses.push(`conversion_date <= '${toBigQueryDate(endDate)}'`);
+  const token = Cookies.get('Authorization');
+  if (!token) {
+    throw new Error('로그인이 필요합니다.');
   }
 
-  const whereSql = whereClauses.length > 0 ? `WHERE ${whereClauses.join(' AND ')}` : '';
+  const where = [];
+  if (startDate && endDate) {
+    where.push({
+      column: 'conversion_date',
+      op: 'BETWEEN',
+      value: [toBigQueryDate(startDate), toBigQueryDate(endDate)],
+    });
+  } else if (startDate) {
+    where.push({
+      column: 'conversion_date',
+      op: '>=',
+      value: toBigQueryDate(startDate),
+    });
+  } else if (endDate) {
+    where.push({
+      column: 'conversion_date',
+      op: '<=',
+      value: toBigQueryDate(endDate),
+    });
+  }
 
-  const sqlQuery = [
-    'SELECT',
-    '  conversion_date,',
-    '  conversion_time,',
-    '  product_name,',
-    '  device,',
-    '  type,',
-    '  ip,',
-    '  source,',
-    '  medium,',
-    '  campaign,',
-    '  contents,',
-    '  term,',
-    '  cpcode,',
-    '  agree,',
-    '  url,',
-    '  referer',
-    `FROM ${FULL_TABLE}`,
-    whereSql,
-    'ORDER BY conversion_date DESC, conversion_time DESC',
-  ]
-    .filter(Boolean)
-    .join('\n');
+  const payload = {
+    dataset_id: DATASET_ID,
+    table_id: TABLE_ID,
+    select: SELECT_COLUMNS,
+    where,
+    group_by: [],
+    order_by: [
+      { column: 'conversion_date', direction: 'DESC' },
+      { column: 'conversion_time', direction: 'DESC' },
+    ],
+    limit: 50000,
+  };
 
-  const result = await mainClient.post('/tools/execute_sql', {
-    sql_query: sqlQuery,
+  const result = await mainClient.post('/search/bigquery/query', payload, undefined, {
+    headers: {
+      Authorization: token,
+    },
   });
 
   if (Array.isArray(result)) return result;
@@ -76,7 +95,6 @@ export async function fetchHeungkukConversions({ startDate, endDate } = {}) {
 }
 
 export const HEUNGKUK_TABLE_META = {
-  projectId: PROJECT_ID,
   datasetId: DATASET_ID,
   tableId: TABLE_ID,
 };

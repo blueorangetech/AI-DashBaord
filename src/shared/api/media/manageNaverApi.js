@@ -1,3 +1,4 @@
+import Cookies from 'js-cookie';
 import { mediaClient } from './client';
 
 /**
@@ -10,61 +11,101 @@ export class ManageNaverApi {
     this.client = mediaClient;
   }
 
+  _getAuthHeaders() {
+    const token = Cookies.get('Authorization');
+    if (!token) {
+      throw new Error('로그인이 필요합니다.');
+    }
+    return { Authorization: token };
+  }
+
+  _authOptions() {
+    return { headers: this._getAuthHeaders() };
+  }
+
   /**
    * 캠페인 리스트 및 오늘 소진 비용 조회
    */
   getCampaigns(customer = 'atria', startDate, endDate) {
-    return this.client.get('/manage/naver/campaigns', {
-      customer,
-      start_date: startDate,
-      end_date: endDate
-    });
+    return this.client.get(
+      '/manage/naver/campaigns',
+      {
+        customer,
+        start_date: startDate,
+        end_date: endDate
+      },
+      this._authOptions()
+    );
   }
 
   /**
    * 특정 캠페인의 광고그룹 리스트 및 오늘 소진 비용 조회
    */
   getAdgroups(campaignId, customer = 'atria', startDate, endDate) {
-    return this.client.get('/manage/naver/adgroups', {
-      campaign_id: campaignId,
-      customer,
-      start_date: startDate,
-      end_date: endDate
-    });
+    return this.client.get(
+      '/manage/naver/adgroups',
+      {
+        campaign_id: campaignId,
+        customer,
+        start_date: startDate,
+        end_date: endDate
+      },
+      this._authOptions()
+    );
   }
 
   getFavoriteGroups(customer = 'atria', startDate, endDate) {
-    return this.client.get('/manage/naver/favorite-groups', {
-      customer,
-      start_date: startDate,
-      end_date: endDate
-    });
+    return this.client.get(
+      '/manage/naver/favorite-groups',
+      {
+        customer,
+        start_date: startDate,
+        end_date: endDate
+      },
+      this._authOptions()
+    );
   }
 
   createFavoriteGroup(name, budget, customer = 'atria', userName) {
-    return this.client.post('/manage/naver/favorite-groups', { name, budget, userName }, { customer });
+    return this.client.post(
+      '/manage/naver/favorite-groups',
+      { name, budget, userName },
+      { customer },
+      this._authOptions()
+    );
   }
 
   updateFavoriteGroup(groupId, name, budget, customer = 'atria', userName) {
-    return this.client.put(`/manage/naver/favorite-groups/${groupId}`, { name, budget, userName }, { customer });
+    return this.client.put(
+      `/manage/naver/favorite-groups/${groupId}`,
+      { name, budget, userName },
+      { customer },
+      this._authOptions()
+    );
   }
 
   deleteFavoriteGroup(groupId, customer = 'atria') {
-    return this.client.delete(`/manage/naver/favorite-groups/${groupId}`, { customer });
+    return this.client.delete(
+      `/manage/naver/favorite-groups/${groupId}`,
+      { customer },
+      this._authOptions()
+    );
   }
 
   addFavoriteGroupMember(groupId, adgroupId, parentCampaignId, customer = 'atria') {
     return this.client.put(
       `/manage/naver/favorite-groups/${groupId}/adgroups/${adgroupId}`,
       { parentCampaignId },
-      { customer }
+      { customer },
+      this._authOptions()
     );
   }
 
   removeFavoriteGroupMember(groupId, adgroupId, customer = 'atria') {
     return this.client.delete(
       `/manage/naver/favorite-groups/${groupId}/adgroups/${adgroupId}`,
-      { customer }
+      { customer },
+      this._authOptions()
     );
   }
 
@@ -74,7 +115,9 @@ export class ManageNaverApi {
       start_date: startDate,
       end_date: endDate
     });
-    const response = await fetch(url);
+    const response = await fetch(url, {
+      headers: this._getAuthHeaders()
+    });
     if (!response.ok) {
       let message = '엑셀 파일을 다운로드하지 못했습니다.';
       try {
@@ -94,7 +137,9 @@ export class ManageNaverApi {
       start_date: startDate,
       end_date: endDate
     });
-    const response = await fetch(url);
+    const response = await fetch(url, {
+      headers: this._getAuthHeaders()
+    });
     if (!response.ok) {
       let message = '전체 광고그룹 엑셀 파일을 다운로드하지 못했습니다.';
       try {
@@ -114,6 +159,7 @@ export class ManageNaverApi {
     const url = this.client.buildUrl('/manage/naver/adgroups/upload-excel', { customer });
     const response = await fetch(url, {
       method: 'POST',
+      headers: this._getAuthHeaders(),
       body: formData
     });
     if (!response.ok) {
@@ -130,7 +176,12 @@ export class ManageNaverApi {
   }
 
   updateAdgroupBudgets(items, customer = 'atria', userName) {
-    return this.client.put('/manage/naver/adgroups/bulk-budget', { items, userName }, { customer });
+    return this.client.put(
+      '/manage/naver/adgroups/bulk-budget',
+      { items, userName },
+      { customer },
+      this._authOptions()
+    );
   }
 
   /**
@@ -147,7 +198,8 @@ export class ManageNaverApi {
         prevUseBudget: options.prevUseBudget,
         userName: options.userName,
       },
-      { customer }
+      { customer },
+      this._authOptions()
     );
   }
 
@@ -166,7 +218,8 @@ export class ManageNaverApi {
         prevUseBudget: options.prevUseBudget,
         userName: options.userName,
       },
-      { customer }
+      { customer },
+      this._authOptions()
     );
   }
 
@@ -186,19 +239,22 @@ export class ManageNaverApi {
       pageSize = 50,
     } = params;
 
-    return this.client.get('/manage/naver/logs', {
-      customer,
-      media,
-      startDate,
-      endDate,
-      targetType: targetType !== 'all' ? targetType : undefined,
-      changeType: changeType !== 'all' ? changeType : undefined,
-      search: search || undefined,
-      page,
-      pageSize,
-    });
+    return this.client.get(
+      '/manage/naver/logs',
+      {
+        customer,
+        media,
+        startDate,
+        endDate,
+        targetType: targetType !== 'all' ? targetType : undefined,
+        changeType: changeType !== 'all' ? changeType : undefined,
+        search: search || undefined,
+        page,
+        pageSize,
+      },
+      this._authOptions()
+    );
   }
 }
 
 export const manageNaverApi = new ManageNaverApi();
-
