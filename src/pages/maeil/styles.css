@@ -1698,7 +1698,7 @@
   flex-shrink: 0;
 }
 
-/* 브랜드 CI 1차 대체 비주얼 */
+/* 공식 광고 소재 썸네일 & 브랜드 CI 폴백 비주얼 */
 .ml-ci-visual {
   position: relative;
   width: 100%;
@@ -1708,6 +1708,56 @@
   flex-direction: column;
   justify-content: space-between;
   overflow: hidden;
+}
+
+.ml-ci-visual.has-photo {
+  padding: 10px 11px;
+  background: #0f172a;
+  color: #ffffff;
+}
+
+.ml-ci-photo-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  transition: transform 0.35s ease;
+}
+
+.ml-cr-thumb:hover .ml-ci-photo-img,
+.ml-comp-creative-card:hover .ml-ci-photo-img,
+.ml-ai-creative-card:hover .ml-ci-photo-img {
+  transform: scale(1.04);
+}
+
+.ml-ci-photo-scrim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(15, 23, 42, 0.52) 0%,
+    rgba(15, 23, 42, 0.04) 36%,
+    rgba(15, 23, 42, 0.04) 64%,
+    rgba(15, 23, 42, 0.62) 100%
+  );
+  pointer-events: none;
+}
+
+.ml-ci-visual.has-photo .ml-ci-format {
+  background: rgba(15, 23, 42, 0.68);
+  color: #ffffff;
+}
+
+.ml-ci-visual.has-photo .ml-ci-tags {
+  justify-content: flex-start;
+}
+
+.ml-ci-visual.has-photo .ml-ci-tags span {
+  background: rgba(15, 23, 42, 0.66);
+  color: #f8fafc;
+  backdrop-filter: blur(4px);
 }
 
 .ml-ci-pattern {

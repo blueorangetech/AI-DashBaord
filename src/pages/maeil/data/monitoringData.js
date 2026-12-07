@@ -93,6 +93,7 @@ export const COMPETITOR_CREATIVES = [
   {
     id: 'cc-01', competitor: '일동후디스', brand: '하이뮨 프로틴 밸런스', category: '단백질 분말',
     media: 'META', status: '신규', appeal: '기능성',
+    image: '/images/maeil/creatives/cc01-hymune.jpg',
     title: '산양유 단백질 60:40 균형 설계 · 6캔 구매 시 전용 텀블러 증정',
     period: '2026-11-22 ~ 진행 중', landing: 'https://foodismall.com/product/hymune-balance',
     tags: ['#산양유단백', '#증정혜택', '#시니어건강'],
@@ -100,6 +101,7 @@ export const COMPETITOR_CREATIVES = [
   {
     id: 'cc-02', competitor: '남양유업', brand: '테이크핏 맥스', category: '단백질 음료',
     media: 'META', status: '신규', appeal: '제품 특장점',
+    image: '/images/maeil/creatives/cc02-takefit.jpg',
     title: '단백질 24g 저당 1g · 운동 직후 초코·바나나 24팩 특가',
     period: '2026-11-25 ~ 진행 중', landing: 'https://brand.naver.com/namyangi/takefit',
     tags: ['#고단백24g', '#저당설계', '#운동루틴'],
@@ -107,6 +109,7 @@ export const COMPETITOR_CREATIVES = [
   {
     id: 'cc-03', competitor: '빙그레', brand: '더단백 드링크', category: '단백질 음료',
     media: '네이버GFA', status: '변경', appeal: '가격·혜택',
+    image: '/images/maeil/creatives/cc03-theprotein.jpg',
     title: '네이버 브랜드데이 단독 42% 할인 + 첫구매 3,000원 추가 쿠폰',
     period: '2026-11-18 ~ 2026-11-30', landing: 'https://brand.naver.com/binggrae/theprotein',
     tags: ['#42%할인', '#첫구매쿠폰', '#브랜드데이'],
@@ -114,6 +117,7 @@ export const COMPETITOR_CREATIVES = [
   {
     id: 'cc-04', competitor: '대상웰라이프', brand: '뉴케어 구수한맛', category: '성인 영양식',
     media: '네이버브랜드검색', status: '유지', appeal: '기능성',
+    image: '/images/maeil/creatives/cc04-nucare.jpg',
     title: '병원 판매 1위 균형영양식 · 부모님 효도 30팩 정기배송 15% 할인',
     period: '2026-11-01 ~ 진행 중', landing: 'https://www.wellife.co.kr/nucare',
     tags: ['#균형영양', '#정기배송', '#부모님선물'],
@@ -121,6 +125,7 @@ export const COMPETITOR_CREATIVES = [
   {
     id: 'cc-05', competitor: '서울우유', brand: '비요뜨 · 서울우유', category: '요거트',
     media: '카카오모먼트', status: '변경', appeal: '가격·혜택',
+    image: '/images/maeil/creatives/cc05-viyott.jpg',
     title: '비요뜨 초코링·크런치볼 12입 골라담기 무료배송 타임딜',
     period: '2026-11-20 ~ 2026-12-03', landing: 'https://smartstore.naver.com/seoulmilk',
     tags: ['#골라담기', '#타임딜', '#무료배송'],
@@ -128,6 +133,7 @@ export const COMPETITOR_CREATIVES = [
   {
     id: 'cc-06', competitor: '정식품', brand: '베지밀 고단백 두유', category: '두유',
     media: '네이버쇼핑검색', status: '신규', appeal: '제품 특장점',
+    image: '/images/maeil/creatives/cc06-vegemil.jpg',
     title: '식물성 단백질 12g · 국산 검은콩 무첨가 두유 24팩',
     period: '2026-11-24 ~ 진행 중', landing: 'https://brand.naver.com/vegemil',
     tags: ['#식물성12g', '#검은콩', '#무첨가'],
@@ -135,6 +141,7 @@ export const COMPETITOR_CREATIVES = [
   {
     id: 'cc-07', competitor: '연세유업', brand: '세브란스 A2 프로틴', category: '단백질 음료',
     media: 'META', status: '신규', appeal: '기능성',
+    image: '/images/maeil/creatives/cc07-yonsei-a2.jpg',
     title: '소화가 편안한 A2 원유 + 단백질 20g 프리미엄 신제품 론칭',
     period: '2026-11-27 ~ 진행 중', landing: 'https://yonseidairy.com/a2protein',
     tags: ['#A2단백질', '#소화편안', '#신제품론칭'],
@@ -142,6 +149,7 @@ export const COMPETITOR_CREATIVES = [
   {
     id: 'cc-08', competitor: '남양유업', brand: '소화 잘되는 배 안아픈 우유', category: '우유',
     media: '네이버쇼핑검색', status: '유지', appeal: '가격·혜택',
+    image: '/images/maeil/creatives/cc08-namyang-milk.jpg',
     title: '유당 0% 락토프리 멸균우유 190ml 24입 1+1 라이브 특가',
     period: '2026-11-10 ~ 진행 중', landing: 'https://brand.naver.com/namyangi/lactofree',
     tags: ['#유당0%', '#라이브특가', '#대용량'],

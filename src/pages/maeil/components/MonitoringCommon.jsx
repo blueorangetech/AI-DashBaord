@@ -35,9 +35,36 @@ export function CollectionStatusStrip({ onOpenAnomaly }) {
   );
 }
 
-// 경쟁사 소재 이미지 1차 대체용 브랜드 CI 비주얼
-export function CompetitorCiVisual({ competitor, brand, badge, tags = [] }) {
+// 경쟁사 공식 광고 소재 이미지 렌더링 (이미지 미지정·로드 실패 시 브랜드 CI 폴백)
+export function CompetitorCiVisual({ competitor, brand, badge, tags = [], image, alt }) {
+  const [imgFailed, setImgFailed] = useState(false);
   const meta = COMPETITOR_CI_META[competitor] || COMPETITOR_CI_META['매일유업'];
+  const showPhoto = Boolean(image) && !imgFailed;
+
+  if (showPhoto) {
+    return (
+      <div className="ml-ci-visual compact has-photo">
+        <img
+          src={image}
+          alt={alt || `${competitor} ${brand} 광고 소재`}
+          className="ml-ci-photo-img"
+          loading="lazy"
+          onError={() => setImgFailed(true)}
+        />
+        <div className="ml-ci-photo-scrim" aria-hidden="true" />
+        <div className="ml-ci-top">
+          <span className="ml-ci-tag" style={{ background: `${meta.bg}d9` }}>{competitor}</span>
+          {badge && <span className="ml-ci-format">{badge}</span>}
+        </div>
+        <div className="ml-ci-bottom">
+          <div className="ml-ci-tags">
+            {tags.slice(0, 3).map(t => <span key={t}>{t}</span>)}
+          </div>
+        </div>
+      </div>
+    );
+  }
+
   return (
     <div
       className="ml-ci-visual compact"

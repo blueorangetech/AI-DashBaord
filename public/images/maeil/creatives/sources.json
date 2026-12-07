@@ -1,0 +1,160 @@
+{
+  "verifiedOn": "2026-12-07",
+  "note": "공식 브랜드 채널(YouTube) 광고·캠페인 썸네일을 로컬 저장한 자산 목록",
+  "assets": {
+    "cr01-selex-core.jpg": {
+      "id": "cr01",
+      "channel": "매일유업 | Maeil",
+      "title": "부족한 단백질을 매일매일 간편하게, 셀렉스 매일 코어 프로틴",
+      "videoUrl": "https://www.youtube.com/watch?v=1brF58DuWlY",
+      "thumbnailUrl": "https://i.ytimg.com/vi/1brF58DuWlY/maxresdefault.jpg"
+    },
+    "cr02-selex-profit.jpg": {
+      "id": "cr02",
+      "channel": "매일유업 | Maeil",
+      "title": "[매일유업] 셀렉스 '매일매일 단백질' 캠페인",
+      "videoUrl": "https://www.youtube.com/watch?v=3YlbuddXx-A",
+      "thumbnailUrl": "https://i.ytimg.com/vi/3YlbuddXx-A/maxresdefault.jpg"
+    },
+    "cr03-sangha-organic.jpg": {
+      "id": "cr03",
+      "channel": "매일유업 | Maeil",
+      "title": "[상하목장] 유기농 목장 체험",
+      "videoUrl": "https://www.youtube.com/watch?v=2TG84nNXFrs",
+      "thumbnailUrl": "https://i.ytimg.com/vi/2TG84nNXFrs/maxresdefault.jpg"
+    },
+    "cr04-maeil-soymilk.jpg": {
+      "id": "cr04",
+      "channel": "매일유업 | Maeil",
+      "title": "[매일두유] 달걀 2개 단백질을 한 팩에! #매일두유고단백",
+      "videoUrl": "https://www.youtube.com/watch?v=z2BhbdukI0A",
+      "thumbnailUrl": "https://i.ytimg.com/vi/z2BhbdukI0A/maxresdefault.jpg"
+    },
+    "cr05-maeil-milk.jpg": {
+      "id": "cr05",
+      "channel": "매일유업 | Maeil",
+      "title": "[매일유업] 매일우유 후레쉬팩",
+      "videoUrl": "https://www.youtube.com/watch?v=qNg92oQFr-0",
+      "thumbnailUrl": "https://i.ytimg.com/vi/qNg92oQFr-0/maxresdefault.jpg"
+    },
+    "cr06-sunfiber-dangsolve.jpg": {
+      "id": "cr06",
+      "channel": "셀렉스",
+      "title": "셀렉스 식물성 프로틴 당솔브",
+      "videoUrl": "https://www.youtube.com/watch?v=pOiQrFDx6CM",
+      "thumbnailUrl": "https://i.ytimg.com/vi/pOiQrFDx6CM/maxresdefault.jpg"
+    },
+    "cr07-ferrero-rocher.jpg": {
+      "id": "cr07",
+      "channel": "FERRERO ROCHER KOREA",
+      "title": "[페레로 로쉐] 황금처럼 소중한 사랑을 위해 30sec",
+      "videoUrl": "https://www.youtube.com/watch?v=AfOIcpTRv04",
+      "thumbnailUrl": "https://i.ytimg.com/vi/AfOIcpTRv04/maxresdefault.jpg"
+    },
+    "cr08-lactofree-milk.jpg": {
+      "id": "cr08",
+      "channel": "매일유업 | Maeil",
+      "title": "[UF는 과학이다] 제1법칙-없당 이론ㅣ소화가 잘되는 우유",
+      "videoUrl": "https://www.youtube.com/watch?v=VC8ODHz6nW4",
+      "thumbnailUrl": "https://i.ytimg.com/vi/VC8ODHz6nW4/maxresdefault.jpg"
+    },
+    "cr09-amazing-oat.jpg": {
+      "id": "cr09",
+      "channel": "매일유업 | Maeil",
+      "title": "어메~이징한 오트는 어떤 맛일까? 어메이징 오트",
+      "videoUrl": "https://www.youtube.com/watch?v=CVOhpOAd_Lw",
+      "thumbnailUrl": "https://i.ytimg.com/vi/CVOhpOAd_Lw/maxresdefault.jpg"
+    },
+    "cr10-almond-breeze.jpg": {
+      "id": "cr10",
+      "channel": "Almond Breeze Korea",
+      "title": "ALLDAY ZERO, ALLDAY Almond Breeze!",
+      "videoUrl": "https://www.youtube.com/watch?v=_wgkOjsOTbQ",
+      "thumbnailUrl": "https://i.ytimg.com/vi/_wgkOjsOTbQ/maxresdefault.jpg"
+    },
+    "cr11-maeil-bio-greek.jpg": {
+      "id": "cr11",
+      "channel": "매일유업 | Maeil",
+      "title": "[매일유업] 1등 그릭의 기준 매일바이오 그릭요거트",
+      "videoUrl": "https://www.youtube.com/watch?v=KaB9fBnbXbY",
+      "thumbnailUrl": "https://i.ytimg.com/vi/KaB9fBnbXbY/maxresdefault.jpg"
+    },
+    "cr12-barista-rules.jpg": {
+      "id": "cr12",
+      "channel": "매일유업 | Maeil",
+      "title": "[매일유업] 바리스타룰스 공식 광고",
+      "videoUrl": "https://www.youtube.com/watch?v=KOTJWWS9mQY",
+      "thumbnailUrl": "https://i.ytimg.com/vi/KOTJWWS9mQY/maxresdefault.jpg"
+    },
+    "cr13-mediwell.jpg": {
+      "id": "cr13",
+      "channel": "매일유업 | Maeil",
+      "title": "매일 만나는 균형영양 메디웰 15초",
+      "videoUrl": "https://www.youtube.com/watch?v=ssS0VKSAFYg",
+      "thumbnailUrl": "https://i.ytimg.com/vi/ssS0VKSAFYg/sddefault.jpg"
+    },
+    "cr14-milcera-collagen.jpg": {
+      "id": "cr14",
+      "channel": "매일유업 | Maeil",
+      "title": "[셀렉스 밀크세라마이드 콜라겐] 속과 겉을 한번에 챙기는!",
+      "videoUrl": "https://www.youtube.com/watch?v=K3YYyMsFK-A",
+      "thumbnailUrl": "https://i.ytimg.com/vi/K3YYyMsFK-A/maxresdefault.jpg"
+    },
+    "cc01-hymune.jpg": {
+      "id": "cc-01",
+      "channel": "일동후디스 공식 계정",
+      "title": "일동후디스 하이뮨 프로틴 밸런스",
+      "videoUrl": "https://www.youtube.com/watch?v=ioVs1Li_ze8",
+      "thumbnailUrl": "https://i.ytimg.com/vi/ioVs1Li_ze8/maxresdefault.jpg"
+    },
+    "cc02-takefit.jpg": {
+      "id": "cc-02",
+      "channel": "남양유업",
+      "title": "나의 단백질 메이트, 테이크핏 맥스",
+      "videoUrl": "https://www.youtube.com/watch?v=1FwHtSP-mEQ",
+      "thumbnailUrl": "https://i.ytimg.com/vi/1FwHtSP-mEQ/maxresdefault.jpg"
+    },
+    "cc03-theprotein.jpg": {
+      "id": "cc-03",
+      "channel": "빙그레(Binggrae)",
+      "title": "서강준의 단백질 루틴! 이 맛에 더:단백",
+      "videoUrl": "https://www.youtube.com/watch?v=WPeeRV-4jTg",
+      "thumbnailUrl": "https://i.ytimg.com/vi/WPeeRV-4jTg/sddefault.jpg"
+    },
+    "cc04-nucare.jpg": {
+      "id": "cc-04",
+      "channel": "SM C&C 광고사업부문",
+      "title": "대상웰라이프 뉴케어 캠페인",
+      "videoUrl": "https://www.youtube.com/watch?v=gZQrn1T_sP0",
+      "thumbnailUrl": "https://i.ytimg.com/vi/gZQrn1T_sP0/maxresdefault.jpg"
+    },
+    "cc05-viyott.jpg": {
+      "id": "cc-05",
+      "channel": "서울우유 seoulmilk",
+      "title": "서울우유 비요뜨 공식 광고",
+      "videoUrl": "https://www.youtube.com/watch?v=htWgj84S0CA",
+      "thumbnailUrl": "https://i.ytimg.com/vi/htWgj84S0CA/maxresdefault.jpg"
+    },
+    "cc06-vegemil.jpg": {
+      "id": "cc-06",
+      "channel": "정식품",
+      "title": "정식품 베지밀 고단백두유 CF",
+      "videoUrl": "https://www.youtube.com/watch?v=BQ2laquSzvc",
+      "thumbnailUrl": "https://i.ytimg.com/vi/BQ2laquSzvc/maxresdefault.jpg"
+    },
+    "cc07-yonsei-a2.jpg": {
+      "id": "cc-07",
+      "channel": "연세우유 라이프 스튜디오",
+      "title": "[연세유업] 세브란스 A2프로틴",
+      "videoUrl": "https://www.youtube.com/watch?v=U4t1G36XruE",
+      "thumbnailUrl": "https://i.ytimg.com/vi/U4t1G36XruE/maxresdefault.jpg"
+    },
+    "cc08-namyang-milk.jpg": {
+      "id": "cc-08",
+      "channel": "남양유업",
+      "title": "[TVC] 맛있는 우유 GT",
+      "videoUrl": "https://www.youtube.com/watch?v=jSOxFF9PSP0",
+      "thumbnailUrl": "https://i.ytimg.com/vi/jSOxFF9PSP0/maxresdefault.jpg"
+    }
+  }
+}

@@ -33,7 +33,7 @@ export default function CreativeCard({ item, hasCompare, compareShort }) {
   return (
     <div className={`ml-creative-card ml-flip-container${isFlipped ? ' flipped' : ''}`}>
       <div className="ml-flip-inner">
-        {/* 앞면: 브랜드 CI 썸네일 + 핵심 요약 지표 (가독성 중심) */}
+        {/* 앞면: 공식 광고 소재 썸네일 + 핵심 요약 지표 (가독성 중심) */}
         <div className="ml-flip-front">
           <div className="ml-cr-thumb" onClick={toggleFlip} title="클릭하여 상세 비교 지표 확인">
             <BrandCiVisual
@@ -41,6 +41,8 @@ export default function CreativeCard({ item, hasCompare, compareShort }) {
               brandLine={item.brandLine}
               format={item.format}
               tags={item.tags}
+              image={item.image}
+              alt={item.title}
               compact
             />
           </div>

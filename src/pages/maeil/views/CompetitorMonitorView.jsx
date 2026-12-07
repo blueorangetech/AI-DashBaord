@@ -419,7 +419,7 @@ export default function CompetitorMonitorView({ onNotify, onAskAi, onOpenAnomaly
         <div className="ml-panel-head">
           <div>
             <h2>경쟁사 광고 소재</h2>
-            <p>최근 관측된 경쟁사 소재의 집행 매체·확인 기간·랜딩페이지를 조회합니다. (1차 버전은 경쟁사 브랜드 CI로 대체)</p>
+            <p>최근 관측된 경쟁사 소재의 집행 매체·확인 기간·랜딩페이지를 조회합니다.</p>
           </div>
           <div className="ml-panel-actions">
             <div className="ml-segment" role="tablist">
@@ -449,6 +449,8 @@ export default function CompetitorMonitorView({ onNotify, onAskAi, onOpenAnomaly
                   brand={item.brand}
                   badge={item.status}
                   tags={item.tags}
+                  image={item.image}
+                  alt={item.title}
                 />
               </div>
               <div className="ml-comp-creative-body">

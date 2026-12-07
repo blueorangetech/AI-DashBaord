@@ -193,7 +193,7 @@ export default function CreativeAdView({
         <div className="ml-panel-head">
           <div>
             <h2>소재별 성과 (소재 리포트)</h2>
-            <p>카드를 클릭하면 뒷면에서 당기·비교기·증감 상세 지표를 확인할 수 있습니다. (1차 버전은 브랜드 CI로 소재 썸네일을 대체했습니다.)</p>
+            <p>카드를 클릭하면 뒷면에서 당기·비교기·증감 상세 지표를 확인할 수 있습니다.</p>
           </div>
           <div className="ml-panel-actions">
             <SingleSelect
@@ -249,6 +249,8 @@ export default function CreativeAdView({
                   brandLine={cluster.sample.brandLine}
                   format={cluster.sample.format}
                   tags={cluster.tags}
+                  image={cluster.sample.image}
+                  alt={cluster.sample.title}
                   compact
                 />
               </div>
