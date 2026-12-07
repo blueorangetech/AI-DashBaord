@@ -12,6 +12,7 @@ import NotFound from './pages/not-found/index';
 import Samsungfire from './pages/Samsungfire';
 import Heungkuk from './pages/heungkuk/index';
 import Maeil from './pages/maeil/index';
+import Carrot from './pages/carrot/index';
 
 function TitleUpdater() {
   const location = useLocation();
@@ -27,6 +28,7 @@ function TitleUpdater() {
       '/samsungfire': 'samsungfire',
       '/heungkuk': '흥국화재',
       '/maeil': '매일유업 통합 리포트',
+      '/carrot': '한화손해보험 캐롯 통합 리포트',
     };
 
     const title = titleMap[location.pathname] || '페이지를 찾을 수 없습니다';
@@ -85,6 +87,7 @@ function App() {
         <Route path="/samsungfire" element={<Samsungfire />} />
         <Route path="/heungkuk" element={<Heungkuk />} />
         <Route path="/maeil" element={<Maeil />} />
+        <Route path="/carrot" element={<Carrot />} />
         <Route path="*" element={<NotFound />} />
       </Routes>
     </AuthProvider>
