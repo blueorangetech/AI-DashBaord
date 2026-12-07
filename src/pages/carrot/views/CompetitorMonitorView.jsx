@@ -447,6 +447,8 @@ export default function CompetitorMonitorView({ onNotify, onAskAi }) {
                   brand={item.brand}
                   badge={item.status}
                   tags={item.tags}
+                  image={item.image}
+                  alt={item.title}
                 />
               </div>
               <div className="cr-comp-creative-body">

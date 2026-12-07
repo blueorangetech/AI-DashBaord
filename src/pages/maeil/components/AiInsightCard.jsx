@@ -21,7 +21,7 @@ export default function AiInsightCard({
         </div>
         {onAskAi && (
           <button type="button" className="ml-btn-ai-inline" onClick={onAskAi}>
-            <span className="material-symbols-outlined" aria-hidden="true">chat_spark</span>
+            <span className="material-symbols-outlined" aria-hidden="true">chat</span>
             이 분석으로 AI 챗 이어서 묻기
           </button>
         )}

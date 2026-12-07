@@ -19,12 +19,39 @@ export function CollectionStatusStrip() {
   );
 }
 
-export function CompetitorCiVisual({ competitor, brand, badge, tags = [] }) {
+export function CompetitorCiVisual({ competitor, brand, badge, tags = [], image, alt }) {
+  const [imgFailed, setImgFailed] = useState(false);
   const meta = COMPETITOR_CI_META[competitor] || {
     bg: '#334155',
     accent: '#64748B',
     tag: 'COMPETITOR',
   };
+
+  if (image && !imgFailed) {
+    return (
+      <div className="cr-ci-visual has-photo compact">
+        <img
+          src={image}
+          alt={alt || `${competitor} ${brand} 광고 소재`}
+          className="cr-ci-photo-img"
+          loading="lazy"
+          onError={() => setImgFailed(true)}
+        />
+        <div className="cr-ci-photo-scrim" aria-hidden="true" />
+        <div className="cr-ci-top">
+          <span className="cr-ci-tag" style={{ background: `${meta.bg}e0` }}>{competitor}</span>
+          {badge && <span className="cr-ci-format">{badge}</span>}
+        </div>
+        {tags.length > 0 && (
+          <div className="cr-ci-tags">
+            {tags.slice(0, 3).map(t => (
+              <span key={t}>{t}</span>
+            ))}
+          </div>
+        )}
+      </div>
+    );
+  }
 
   return (
     <div
