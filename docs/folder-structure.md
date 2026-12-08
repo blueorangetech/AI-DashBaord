@@ -40,6 +40,8 @@ src/
 │   ├── creative-studio/        # AI 크리에이티브 스튜디오 (+ 전용 CSS, hooks)
 │   ├── image-library/          # 에셋 라이브러리 (+ 전용 CSS)
 │   ├── competitor-monitoring/  # 경쟁사 모니터링 (+ 전용 CSS, model, test)
+│   ├── tableau-prep/           # Tableau Cloud Prep 모니터링 및 작업 설정 (+ 전용 CSS)
+│   ├── bigquery-collection/    # BigQuery 14일 데이터 수집 현황 및 테이블 설정 (+ 전용 CSS)
 │   └── user-management/        # 계정/권한 관리
 │
 └── pages/                      # 라우트/클라이언트별 독립 폴더

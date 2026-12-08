@@ -13,5 +13,7 @@ export { ApiClient, mainClient } from './client';
 export { LibraryApi } from './geo/libraryApi';
 export { aiApi, AiApi } from './geo/aiApi';
 export { manageNaverApi, ManageNaverApi } from './media/manageNaverApi';
+export { manageTableauApi, ManageTableauApi } from './media/manageTableauApi';
+export { manageBigQueryApi, ManageBigQueryApi } from './media/manageBigQueryApi';
 export { csvUploadApi, CsvUploadApi } from './media/csvUploadApi';
 export { mediaClient } from './media/client';

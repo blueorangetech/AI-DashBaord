@@ -140,7 +140,7 @@ function BackgroundRemovalControlPanel({
                   justifyContent: 'center',
                   aspectRatio: '1',
                   background: '#ffffff',
-                  border: shadowMode === 'none' ? '2px solid #6366f1' : '1px solid #e2e8f0',
+                  border: shadowMode === 'none' ? '2px solid var(--studio-primary-light, #6366f1)' : '1px solid #e2e8f0',
                   borderRadius: '10px',
                   cursor: 'pointer',
                   padding: '8px 4px',
@@ -155,7 +155,7 @@ function BackgroundRemovalControlPanel({
                   marginBottom: '8px',
                   background: 'repeating-linear-gradient(45deg, #f1f5f9, #f1f5f9 3px, #e2e8f0 3px, #e2e8f0 6px)'
                 }} />
-                <span style={{ fontSize: '11px', color: shadowMode === 'none' ? '#6366f1' : '#334155', fontWeight: 600 }}>
+                <span style={{ fontSize: '11px', color: shadowMode === 'none' ? 'var(--studio-primary-light, #6366f1)' : '#334155', fontWeight: 600 }}>
                   없음
                 </span>
               </button>
@@ -171,7 +171,7 @@ function BackgroundRemovalControlPanel({
                   justifyContent: 'center',
                   aspectRatio: '1',
                   background: '#ffffff',
-                  border: shadowMode === 'ai.soft' ? '2px solid #6366f1' : '1px solid #e2e8f0',
+                  border: shadowMode === 'ai.soft' ? '2px solid var(--studio-primary-light, #6366f1)' : '1px solid #e2e8f0',
                   borderRadius: '10px',
                   cursor: 'pointer',
                   padding: '8px 4px',
@@ -187,7 +187,7 @@ function BackgroundRemovalControlPanel({
                   background: '#ffffff',
                   boxShadow: '0 8px 12px -2px rgba(99, 102, 241, 0.35)'
                 }} />
-                <span style={{ fontSize: '11px', color: shadowMode === 'ai.soft' ? '#6366f1' : '#334155', fontWeight: 600, textAlign: 'center' }}>
+                <span style={{ fontSize: '11px', color: shadowMode === 'ai.soft' ? 'var(--studio-primary-light, #6366f1)' : '#334155', fontWeight: 600, textAlign: 'center' }}>
                   부드러운 그림자
                 </span>
               </button>
@@ -203,7 +203,7 @@ function BackgroundRemovalControlPanel({
                   justifyContent: 'center',
                   aspectRatio: '1',
                   background: '#ffffff',
-                  border: shadowMode === 'ai.hard' ? '2px solid #6366f1' : '1px solid #e2e8f0',
+                  border: shadowMode === 'ai.hard' ? '2px solid var(--studio-primary-light, #6366f1)' : '1px solid #e2e8f0',
                   borderRadius: '10px',
                   cursor: 'pointer',
                   padding: '8px 4px',
@@ -219,7 +219,7 @@ function BackgroundRemovalControlPanel({
                   background: '#ffffff',
                   boxShadow: '6px 6px 0px 0px rgba(71, 85, 105, 0.5)'
                 }} />
-                <span style={{ fontSize: '11px', color: shadowMode === 'ai.hard' ? '#6366f1' : '#334155', fontWeight: 600, textAlign: 'center' }}>
+                <span style={{ fontSize: '11px', color: shadowMode === 'ai.hard' ? 'var(--studio-primary-light, #6366f1)' : '#334155', fontWeight: 600, textAlign: 'center' }}>
                   딱 떨어지는 그림자
                 </span>
               </button>
@@ -241,7 +241,7 @@ function BackgroundRemovalControlPanel({
                   justifyContent: 'center',
                   aspectRatio: '1',
                   background: '#ffffff',
-                  border: shadowMode === 'ai.floating' ? '2px solid #6366f1' : '1px solid #e2e8f0',
+                  border: shadowMode === 'ai.floating' ? '2px solid var(--studio-primary-light, #6366f1)' : '1px solid #e2e8f0',
                   borderRadius: '10px',
                   cursor: 'pointer',
                   padding: '8px 4px',
@@ -257,7 +257,7 @@ function BackgroundRemovalControlPanel({
                   background: '#ffffff',
                   boxShadow: '0 12px 10px -4px rgba(99, 102, 241, 0.45)'
                 }} />
-                <span style={{ fontSize: '11px', color: shadowMode === 'ai.floating' ? '#6366f1' : '#334155', fontWeight: 600, textAlign: 'center' }}>
+                <span style={{ fontSize: '11px', color: shadowMode === 'ai.floating' ? 'var(--studio-primary-light, #6366f1)' : '#334155', fontWeight: 600, textAlign: 'center' }}>
                   떠 있는 그림자
                 </span>
               </button>
@@ -296,7 +296,7 @@ function BackgroundRemovalControlPanel({
                   setShadowSoftness(1 - parseFloat(e.target.value));
                   if (shadowMode !== 'custom') setShadowMode('custom');
                 }}
-                style={{ width: '100%', accentColor: '#4f46e5' }}
+                style={{ width: '100%', accentColor: 'var(--studio-primary, #4f46e5)' }}
               />
             </div>
 
@@ -328,7 +328,7 @@ function BackgroundRemovalControlPanel({
                   setShadowIntensity(parseFloat(e.target.value));
                   if (shadowMode !== 'custom') setShadowMode('custom');
                 }}
-                style={{ width: '100%', accentColor: '#4f46e5' }}
+                style={{ width: '100%', accentColor: 'var(--studio-primary, #4f46e5)' }}
               />
             </div>
 
@@ -411,7 +411,7 @@ function BackgroundRemovalControlPanel({
             <div style={{ background: '#f8fafc', padding: '12px', borderRadius: '8px', border: '1px solid #e2e8f0' }}>
               <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '4px' }}>
                 <span style={{ fontSize: '12px', color: '#475569', fontWeight: 500 }}>안전 여백 (잘림 방지)</span>
-                <strong style={{ fontSize: '12px', color: '#4f46e5' }}>{Math.round((padding || 0.12) * 100)}%</strong>
+                <strong style={{ fontSize: '12px', color: 'var(--studio-primary, #4f46e5)' }}>{Math.round((padding || 0.12) * 100)}%</strong>
               </div>
               <input
                 type="range"
@@ -420,7 +420,7 @@ function BackgroundRemovalControlPanel({
                 step="0.02"
                 value={padding || 0.12}
                 onChange={(e) => setPadding(parseFloat(e.target.value))}
-                style={{ width: '100%', accentColor: '#4f46e5' }}
+                style={{ width: '100%', accentColor: 'var(--studio-primary, #4f46e5)' }}
               />
             </div>
           </div>
@@ -434,7 +434,7 @@ function BackgroundRemovalControlPanel({
           className="generate-btn"
           onClick={onGenerate}
           disabled={isLoading || (!file && !imageUrl)}
-          style={{ background: '#4f46e5' }}
+          style={{ background: 'var(--studio-primary, #4f46e5)' }}
         >
           {isLoading ? (
             <div className="btn-loading-content">

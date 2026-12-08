@@ -196,7 +196,7 @@
   gap: 9px;
   width: 100%;
   min-height: 38px;
-  padding: 8px 12px;
+  padding: 8px 12px 8px 22px;
   border: 0;
   border-radius: 8px;
   background: transparent;
@@ -3313,4 +3313,75 @@
   .cr-ab-ai-box {
     grid-column: auto;
   }
+}
+
+/* ==================== Play Ground 전용 테마 (CSS 변수 오버라이드) ==================== */
+.cr-app,
+body.cr-theme-active {
+  /* Creative Studio & Variation Studio 토큰 */
+  --studio-bg: transparent;
+  --studio-primary: #FF5A1F;
+  --studio-primary-rgb: 255, 90, 31;
+  --studio-primary-dark: #DC430C;
+  --studio-primary-deep: #9A2B06;
+  --studio-primary-light: #FF7847;
+  --studio-primary-light-rgb: 255, 120, 71;
+  --studio-primary-lighter: #FFA07A;
+  --studio-primary-soft: #FFF3EE;
+  --studio-primary-soft-hover: #FFE5DA;
+  --studio-primary-border: #FFD6C7;
+  --studio-primary-border-strong: #FFB89E;
+  --studio-secondary: #FF944D;
+
+  /* Variation Studio 보조 악센트 (캐롯 오렌지-코랄 톤 통일) */
+  --studio-accent: #FF5A1F;
+  --studio-accent-rgb: 255, 90, 31;
+  --studio-accent-dark: #DC430C;
+  --studio-accent-dark-rgb: 220, 67, 12;
+  --studio-accent-deep: #C23B0A;
+  --studio-accent-deeper: #9A2B06;
+  --studio-accent-light: #FF8A5B;
+  --studio-accent-soft: #FFF3EE;
+  --studio-accent-soft-hover: #FFE5DA;
+  --studio-accent-border: #FFB89E;
+  --studio-accent-border-soft: #FFD6C7;
+  --studio-accent-pink: #FF8A5B;
+
+  /* Image Library 토큰 */
+  --library-primary: #FF5A1F;
+  --library-primary-rgb: 255, 90, 31;
+  --library-primary-dark: #DC430C;
+  --library-primary-soft: #FFF3EE;
+  --library-primary-border: #FFD6C7;
+  --library-primary-border-strong: #FFB89E;
+}
+
+.cr-playground-stage .creative-studio-main {
+  padding: 0;
+  min-height: auto;
+  background-color: transparent;
+}
+
+.cr-playground-stage .studio-container {
+  max-width: none;
+}
+
+.cr-playground-stage .glass-card {
+  background: var(--cr-surface);
+  border-color: var(--cr-border);
+  border-radius: 16px;
+  box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
+}
+
+.cr-playground-library-card {
+  background: var(--cr-surface);
+  border: 1px solid var(--cr-border);
+  border-radius: 16px;
+  padding: 12px 16px;
+  box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
+}
+
+.cr-playground-library-card .image-library-container {
+  max-width: none;
+  padding: 12px 8px;
 }

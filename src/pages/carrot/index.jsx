@@ -1,5 +1,7 @@
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
+import CreativeStudioView from '../../features/creative-studio';
+import ImageLibrary from '../../features/image-library';
 import {
   MENU_TREE,
   FLAT_MENU_ITEMS,
@@ -50,6 +52,7 @@ export default function CarrotDashboard() {
   const [openSections, setOpenSections] = useState({
     report: true,
     monitoring: true,
+    playground: true,
   });
   const [openGroups, setOpenGroups] = useState({
     'perf-group': true,
@@ -62,6 +65,20 @@ export default function CarrotDashboard() {
   const [drawerPrompt, setDrawerPrompt] = useState('');
   const [conversations, setConversations] = useState(INITIAL_CHAT_HISTORY);
   const [abTargetCreativeId, setAbTargetCreativeId] = useState(null);
+  const [studioMounted, setStudioMounted] = useState(activeView === 'pg-creative-studio');
+
+  useEffect(() => {
+    if (activeView === 'pg-creative-studio') {
+      setStudioMounted(true);
+    }
+  }, [activeView]);
+
+  useEffect(() => {
+    document.body.classList.add('cr-theme-active');
+    return () => {
+      document.body.classList.remove('cr-theme-active');
+    };
+  }, []);
 
   const activeMenuItem = useMemo(
     () => FLAT_MENU_ITEMS.find(m => m.id === activeView) || FLAT_MENU_ITEMS[0],
@@ -155,6 +172,7 @@ export default function CarrotDashboard() {
 
   const isChatPage = activeView === 'ai-chat';
   const isMonitoringPage = activeMenuItem.sectionId === 'monitoring';
+  const isPlaygroundPage = activeMenuItem.sectionId === 'playground';
 
   const renderView = () => {
     switch (activeView) {
@@ -187,6 +205,14 @@ export default function CarrotDashboard() {
         );
       case 'mon-competitor':
         return <CompetitorMonitorView onNotify={showNotice} onAskAi={handleAskAi} />;
+      case 'pg-creative-studio':
+        return null;
+      case 'pg-library':
+        return (
+          <section className="cr-playground-library-card" aria-label="캐롯 에셋 라이브러리">
+            <ImageLibrary pageName="carrot" customTitle="캐롯 에셋 라이브러리" />
+          </section>
+        );
       default:
         return <PerformanceMonitorView {...sharedViewProps} />;
     }
@@ -332,7 +358,7 @@ export default function CarrotDashboard() {
               <h1>{activeMenuItem.label}</h1>
               <p>{activeMenuItem.desc}</p>
             </div>
-            {!isChatPage && (
+            {!isChatPage && !isPlaygroundPage && (
               <div className="cr-page-meta">
                 <span>기준 통화: KRW (원)</span>
                 <span>집계 기준: KST</span>
@@ -340,7 +366,7 @@ export default function CarrotDashboard() {
             )}
           </div>
 
-          {!isChatPage && !isMonitoringPage && (
+          {!isChatPage && !isMonitoringPage && !isPlaygroundPage && (
             <GlobalFilterBar
               filters={filters}
               onChange={setFilters}
@@ -352,6 +378,16 @@ export default function CarrotDashboard() {
                 setDrawerOpen(true);
               }}
             />
+          )}
+
+          {studioMounted && (
+            <div className="cr-playground-stage" hidden={activeView !== 'pg-creative-studio'}>
+              <CreativeStudioView
+                embedded={true}
+                pageName="carrot"
+                onGoToLibrary={() => selectMenu('pg-library')}
+              />
+            </div>
           )}
 
           {renderView()}

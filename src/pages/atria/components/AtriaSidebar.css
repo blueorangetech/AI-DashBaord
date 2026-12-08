@@ -1,0 +1,227 @@
+/* src/pages/atria/components/AtriaSidebar.css */
+
+.atria-sidebar {
+  --atria-brand: #a50034;
+  --atria-brand-end: #d4265a;
+  --atria-primary: #2563eb;
+  --atria-primary-soft: #eff6ff;
+  --atria-border: #e3eaf3;
+
+  position: fixed;
+  inset: 0 auto 0 0;
+  width: var(--atria-sidebar-w, 252px);
+  background: #ffffff;
+  border-right: 1px solid var(--atria-border);
+  display: flex;
+  flex-direction: column;
+  padding: 20px 14px 16px;
+  overflow-y: auto;
+  transition: width 0.2s ease, padding 0.2s ease;
+  z-index: 20;
+}
+
+.atria-side-logo {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  width: 100%;
+  padding: 6px 10px 18px;
+  margin-bottom: 10px;
+  border: 0;
+  border-bottom: 1px solid #eef2f8;
+  background: transparent;
+  text-align: left;
+  cursor: pointer;
+}
+
+.atria-side-logo-mark {
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 10px;
+  background: linear-gradient(135deg, var(--atria-brand) 0%, var(--atria-brand-end) 100%);
+  color: #ffffff;
+  font-size: 20px;
+  font-weight: 800;
+  letter-spacing: -0.5px;
+  flex-shrink: 0;
+  box-shadow: 0 4px 10px rgba(165, 0, 52, 0.22);
+}
+
+.atria-side-logo-text strong {
+  display: block;
+  font-size: 20px;
+  font-weight: 800;
+  letter-spacing: -0.6px;
+  color: #0f172a;
+  line-height: 1.1;
+}
+
+.atria-side-logo-text small {
+  display: block;
+  margin-top: 3px;
+  font-size: 11px;
+  font-weight: 600;
+  color: #64748b;
+  letter-spacing: -0.2px;
+}
+
+.atria-side-nav {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.atria-side-section-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  min-height: 38px;
+  padding: 8px 12px;
+  border: 0;
+  border-radius: 8px;
+  background: #f1f5fa;
+  color: #334155;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+
+.atria-side-section-head:hover {
+  background: #e6eef8;
+  color: var(--atria-primary);
+}
+
+.atria-side-section-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.atria-side-sec-icon {
+  font-size: 18px;
+  color: var(--atria-primary);
+}
+
+.atria-side-arrow {
+  font-size: 18px;
+  color: #94a3b8;
+  transition: transform 0.2s ease;
+}
+
+.atria-side-section.open .atria-side-arrow {
+  transform: rotate(180deg);
+}
+
+.atria-side-items {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding-top: 6px;
+}
+
+.atria-side-item {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  width: 100%;
+  min-height: 36px;
+  padding: 7px 12px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: #475569;
+  font-size: 13px;
+  font-weight: 500;
+  text-align: left;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+
+/* 하위 메뉴 들여쓰기 */
+.atria-side-item.sub {
+  padding-left: 24px;
+}
+
+.atria-side-item:hover {
+  background: #f4f8fd;
+  color: var(--atria-primary);
+}
+
+.atria-side-item.active {
+  background: var(--atria-primary-soft);
+  color: var(--atria-primary);
+  font-weight: 700;
+}
+
+.atria-side-item-icon {
+  font-size: 17px;
+  flex-shrink: 0;
+  color: #7c8ba1;
+}
+
+.atria-side-item.active .atria-side-item-icon {
+  color: var(--atria-primary);
+}
+
+.atria-side-foot {
+  margin-top: auto;
+  padding-top: 12px;
+  border-top: 1px solid #eef2f8;
+}
+
+.atria-side-collapse-btn {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+  width: 100%;
+  padding: 9px 12px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: #64748b;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+
+.atria-side-collapse-btn:hover {
+  background: #f1f5f9;
+  color: #0f172a;
+}
+
+.atria-side-collapse-btn .material-symbols-outlined {
+  font-size: 18px;
+}
+
+/* 접힘 상태 */
+.atria-sidebar.is-collapsed {
+  width: 72px;
+  padding: 18px 8px 16px;
+}
+
+.atria-sidebar.is-collapsed .atria-side-logo {
+  justify-content: center;
+  padding: 4px 0 14px;
+}
+
+.atria-sidebar.is-collapsed .atria-side-logo-text,
+.atria-sidebar.is-collapsed .atria-side-label,
+.atria-sidebar.is-collapsed .atria-side-arrow {
+  display: none;
+}
+
+.atria-sidebar.is-collapsed .atria-side-section-head,
+.atria-sidebar.is-collapsed .atria-side-item,
+.atria-sidebar.is-collapsed .atria-side-item.sub,
+.atria-sidebar.is-collapsed .atria-side-collapse-btn {
+  justify-content: center;
+  padding: 9px 0;
+}

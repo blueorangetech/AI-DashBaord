@@ -91,6 +91,33 @@ export const MENU_TREE = [
       },
     ],
   },
+  {
+    id: 'playground',
+    label: 'Play Ground',
+    icon: 'auto_awesome',
+    groups: [
+      {
+        id: 'playground-items',
+        label: 'Play Ground',
+        icon: 'auto_awesome',
+        flat: true,
+        items: [
+          {
+            id: 'pg-creative-studio',
+            label: 'AI 크리에이티브 스튜디오',
+            icon: 'auto_awesome',
+            desc: '캐롯 브랜드 소재 합성, 다양한 각도, 리스타일, 배경제거, 이미지 확장 및 소재 베리에이션 제작',
+          },
+          {
+            id: 'pg-library',
+            label: '에셋 라이브러리',
+            icon: 'photo_library',
+            desc: '캐롯 전용(carrot)으로 분리 저장된 생성·업로드 광고 소재 에셋을 관리하고 다운로드합니다',
+          },
+        ],
+      },
+    ],
+  },
 ];
 
 export const FLAT_MENU_ITEMS = MENU_TREE.flatMap(section =>

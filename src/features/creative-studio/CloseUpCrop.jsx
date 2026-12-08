@@ -25,7 +25,7 @@ export default function CloseUpCrop({ src, region, onChange, disabled }) {
       onPointerCancel={() => { start.current = null; setDragging(false); onChange(null); }}>
       <img src={src} alt="클로즈업할 영역을 드래그하여 선택" draggable={false} style={{ width: '100%', display: 'block', userSelect: 'none' }} />
       {region && <div style={{ position: 'absolute', pointerEvents: 'none', boxSizing: 'border-box',
-        border: '2px solid #4f46e5', background: 'rgba(79,70,229,.12)',
+        border: '2px solid var(--studio-primary, #4f46e5)', background: 'rgba(var(--studio-primary-rgb, 79, 70, 229), 0.12)',
         left: `${region.x * 100}%`, top: `${region.y * 100}%`, width: `${region.width * 100}%`, height: `${region.height * 100}%` }} />}
       <span role="status" style={{ position: 'absolute', width: 1, height: 1, padding: 0,
         margin: -1, overflow: 'hidden', clipPath: 'inset(50%)', whiteSpace: 'nowrap', border: 0 }}>

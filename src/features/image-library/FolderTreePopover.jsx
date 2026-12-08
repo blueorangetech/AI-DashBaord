@@ -71,7 +71,7 @@ function FolderTreePopover({ selectedFolder, dynamicFolders, onSelectFolder }) {
             borderRadius: '8px',
             cursor: 'pointer',
             backgroundColor: isSelected ? '#eff6ff' : 'transparent',
-            color: isSelected ? '#2563eb' : '#334155',
+            color: isSelected ? 'var(--library-primary, #2563eb)' : '#334155',
             fontWeight: isSelected ? '700' : '500',
             fontSize: '13px',
             transition: 'background 0.15s ease'
@@ -96,7 +96,7 @@ function FolderTreePopover({ selectedFolder, dynamicFolders, onSelectFolder }) {
             <span style={{ width: '18px', display: 'inline-block' }} />
           )}
 
-          <span className="material-symbols-outlined" style={{ fontSize: '18px', color: isSelected ? '#2563eb' : '#64748b' }}>
+          <span className="material-symbols-outlined" style={{ fontSize: '18px', color: isSelected ? 'var(--library-primary, #2563eb)' : '#64748b' }}>
             {hasChildren ? (isExpanded ? 'folder_open' : 'folder') : 'folder'}
           </span>
           <span style={{ whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
@@ -125,11 +125,11 @@ function FolderTreePopover({ selectedFolder, dynamicFolders, onSelectFolder }) {
           fontSize: '13px',
           fontWeight: '600',
           color: '#0f172a',
-          borderColor: isTreeOpen ? '#2563eb' : '#cbd5e1',
+          borderColor: isTreeOpen ? 'var(--library-primary, #2563eb)' : '#cbd5e1',
           backgroundColor: '#ffffff'
         }}
       >
-        <span className="material-symbols-outlined" style={{ color: '#2563eb', fontSize: '18px' }}>
+        <span className="material-symbols-outlined" style={{ color: 'var(--library-primary, #2563eb)', fontSize: '18px' }}>
           folder_open
         </span>
         <span style={{ maxWidth: '180px', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
@@ -166,7 +166,7 @@ function FolderTreePopover({ selectedFolder, dynamicFolders, onSelectFolder }) {
               cursor: 'pointer',
               fontSize: '13px',
               fontWeight: selectedFolder === 'all' ? '700' : '500',
-              color: selectedFolder === 'all' ? '#2563eb' : '#334155',
+              color: selectedFolder === 'all' ? 'var(--library-primary, #2563eb)' : '#334155',
               backgroundColor: selectedFolder === 'all' ? '#eff6ff' : 'transparent',
               marginBottom: '2px',
               display: 'flex',
@@ -178,7 +178,7 @@ function FolderTreePopover({ selectedFolder, dynamicFolders, onSelectFolder }) {
               setIsTreeOpen(false);
             }}
           >
-            <span className="material-symbols-outlined" style={{ fontSize: '18px', color: '#2563eb' }}>collections</span>
+            <span className="material-symbols-outlined" style={{ fontSize: '18px', color: 'var(--library-primary, #2563eb)' }}>collections</span>
             📁 전체 보기 (All Folders)
           </div>
 
@@ -189,7 +189,7 @@ function FolderTreePopover({ selectedFolder, dynamicFolders, onSelectFolder }) {
               cursor: 'pointer',
               fontSize: '13px',
               fontWeight: selectedFolder === 'root' ? '700' : '500',
-              color: selectedFolder === 'root' ? '#2563eb' : '#334155',
+              color: selectedFolder === 'root' ? 'var(--library-primary, #2563eb)' : '#334155',
               backgroundColor: selectedFolder === 'root' ? '#eff6ff' : 'transparent',
               marginBottom: '6px',
               borderBottom: '1px solid #f1f5f9',
