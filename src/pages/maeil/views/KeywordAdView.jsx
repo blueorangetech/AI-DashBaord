@@ -564,9 +564,6 @@ export default function KeywordAdView({
                     <span className={`ml-rank-num${idx < 3 ? ' top' : ''}`}>{idx + 1}</span>
                     <MediaLogo media={item.media} size={16} />
                     <strong title={item.query}>{item.query}</strong>
-                    {item.registeredKeyword && (
-                      <small className="ml-kw-reg-chip">키워드: {item.registeredKeyword}</small>
-                    )}
                   </div>
                   <div className="ml-hbar-track">
                     <div

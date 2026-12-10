@@ -52,7 +52,7 @@ export const KEYWORD_RECORDS = [
   {
     id: 'kw01',
     business: '셀렉스', channel: '스토어', brand: '셀렉스', brandLine: '프로틴', category: '단백질 분말',
-    media: '네이버쇼핑검색', query: '셀렉스 코어프로틴 3캔', registeredKeyword: null,
+    media: '네이버쇼핑검색', query: '셀렉스 단백질', registeredKeyword: null,
     spend: 18400000, impressions: 1860000, clicks: 48360, conversions: 2480, adRevenue: 118400000,
     prevRatio: { spend: 0.86, impressions: 0.88, clicks: 0.84, conversions: 0.79, adRevenue: 0.77 },
     recent14: { spend: 9200000, impressions: 940000, clicks: 24600, conversions: 1290, adRevenue: 61800000, avgRank: 1.4 },
@@ -63,7 +63,7 @@ export const KEYWORD_RECORDS = [
   {
     id: 'kw02',
     business: '셀렉스', channel: '스토어', brand: '셀렉스', brandLine: '프로핏', category: '단백질 음료',
-    media: '네이버파워링크', query: '셀렉스 프로핏 초코 18팩', registeredKeyword: '셀렉스프로핏',
+    media: '네이버파워링크', query: '단백질 음료 추천', registeredKeyword: '단백질음료',
     spend: 15200000, impressions: 1620000, clicks: 43740, conversions: 2140, adRevenue: 92400000,
     prevRatio: { spend: 0.84, impressions: 0.87, clicks: 0.82, conversions: 0.76, adRevenue: 0.74 },
     recent14: { spend: 7600000, impressions: 820000, clicks: 22100, conversions: 1110, adRevenue: 48600000, avgRank: 1.3 },
@@ -74,7 +74,7 @@ export const KEYWORD_RECORDS = [
   {
     id: 'kw03',
     business: '매일유업', channel: '스토어', brand: '상하', brandLine: '상하목장', category: '우유',
-    media: '네이버브랜드검색', query: '상하목장 유기농 멸균우유 125ml', registeredKeyword: '상하목장우유',
+    media: '네이버브랜드검색', query: '유기농 아기우유', registeredKeyword: '상하목장우유',
     spend: 14600000, impressions: 1420000, clicks: 45440, conversions: 2680, adRevenue: 96200000,
     prevRatio: { spend: 0.91, impressions: 0.93, clicks: 0.89, conversions: 0.86, adRevenue: 0.84 },
     recent14: { spend: 7300000, impressions: 715000, clicks: 22900, conversions: 1380, adRevenue: 49800000, avgRank: 1.0 },
@@ -85,7 +85,7 @@ export const KEYWORD_RECORDS = [
   {
     id: 'kw04',
     business: '매일유업', channel: '스토어', brand: '매일', brandLine: '매일우유', category: '우유',
-    media: '네이버쇼핑검색', query: '매일우유 멸균 200ml 24팩', registeredKeyword: null,
+    media: '네이버쇼핑검색', query: '멸균우유 추천', registeredKeyword: null,
     spend: 16800000, impressions: 2280000, clicks: 47880, conversions: 2420, adRevenue: 84600000,
     prevRatio: { spend: 0.90, impressions: 0.92, clicks: 0.89, conversions: 0.87, adRevenue: 0.85 },
     recent14: { spend: 8400000, impressions: 1160000, clicks: 24200, conversions: 1240, adRevenue: 43800000, avgRank: 1.8 },
@@ -96,7 +96,7 @@ export const KEYWORD_RECORDS = [
   {
     id: 'kw05',
     business: '셀렉스', channel: '스토어', brand: '썬화이버', brandLine: '당솔브', category: '식이섬유',
-    media: '네이버브랜드검색', query: '썬화이버 당솔브 식이섬유', registeredKeyword: '썬화이버당솔브',
+    media: '네이버브랜드검색', query: '식후 혈당 식이섬유', registeredKeyword: '혈당식이섬유',
     spend: 12400000, impressions: 1180000, clicks: 34220, conversions: 1680, adRevenue: 78900000,
     prevRatio: { spend: 0.74, impressions: 0.78, clicks: 0.71, conversions: 0.66, adRevenue: 0.63 },
     recent14: { spend: 6300000, impressions: 610000, clicks: 17900, conversions: 890, adRevenue: 42100000, avgRank: 1.0 },
@@ -107,7 +107,7 @@ export const KEYWORD_RECORDS = [
   {
     id: 'kw06',
     business: '매일유업', channel: '스토어', brand: '소화가잘되는우유', brandLine: '미분류(미등록 브랜드)', category: '우유',
-    media: '네이버파워링크', query: '락토프리 멸균우유 추천', registeredKeyword: '락토프리우유',
+    media: '네이버파워링크', query: '락토프리 우유 추천', registeredKeyword: '락토프리우유',
     spend: 13600000, impressions: 1740000, clicks: 41760, conversions: 2120, adRevenue: 74200000,
     prevRatio: { spend: 0.88, impressions: 0.90, clicks: 0.86, conversions: 0.84, adRevenue: 0.82 },
     recent14: { spend: 6800000, impressions: 880000, clicks: 21100, conversions: 1090, adRevenue: 38200000, avgRank: 1.7 },
@@ -118,7 +118,7 @@ export const KEYWORD_RECORDS = [
   {
     id: 'kw07',
     business: '매일유업', channel: '자사몰', brand: '앱솔루트', brandLine: '명작', category: '분유',
-    media: '네이버파워링크', query: '앱솔루트 명작 2단계 3캔', registeredKeyword: '앱솔루트명작',
+    media: '네이버파워링크', query: '신생아 분유 추천', registeredKeyword: '신생아분유',
     spend: 11800000, impressions: 1040000, clicks: 28080, conversions: 1120, adRevenue: 69400000,
     prevRatio: { spend: 0.95, impressions: 0.97, clicks: 0.94, conversions: 0.92, adRevenue: 0.90 },
     recent14: { spend: 5900000, impressions: 520000, clicks: 14100, conversions: 575, adRevenue: 35600000, avgRank: 1.2 },
@@ -129,7 +129,7 @@ export const KEYWORD_RECORDS = [
   {
     id: 'kw08',
     business: '매일유업', channel: '스토어', brand: '페레로로쉐', brandLine: '미분류(미등록 브랜드)', category: '초콜릿',
-    media: '네이버브랜드검색', query: '페레로로쉐 T24 선물세트', registeredKeyword: '페레로로쉐선물',
+    media: '네이버브랜드검색', query: '연말 초콜릿 선물', registeredKeyword: '초콜릿선물',
     spend: 10900000, impressions: 1320000, clicks: 35640, conversions: 1840, adRevenue: 64200000,
     prevRatio: { spend: 0.84, impressions: 0.87, clicks: 0.83, conversions: 0.78, adRevenue: 0.76 },
     recent14: { spend: 5500000, impressions: 670000, clicks: 18100, conversions: 960, adRevenue: 33400000, avgRank: 1.1 },
@@ -140,7 +140,7 @@ export const KEYWORD_RECORDS = [
   {
     id: 'kw09',
     business: '매일유업', channel: '자사몰', brand: '매일', brandLine: '매일두유', category: '두유',
-    media: '네이버쇼핑검색', query: '매일두유 고단백 무설탕 24팩', registeredKeyword: null,
+    media: '네이버쇼핑검색', query: '무설탕 고단백 두유', registeredKeyword: null,
     spend: 11400000, impressions: 1680000, clicks: 35280, conversions: 1780, adRevenue: 58600000,
     prevRatio: { spend: 0.87, impressions: 0.89, clicks: 0.85, conversions: 0.81, adRevenue: 0.79 },
     recent14: { spend: 5700000, impressions: 850000, clicks: 18000, conversions: 920, adRevenue: 30400000, avgRank: 1.6 },
@@ -151,7 +151,7 @@ export const KEYWORD_RECORDS = [
   {
     id: 'kw10',
     business: '매일유업', channel: '자사몰', brand: '메디웰', brandLine: '미분류(미등록 브랜드)', category: '성인 영양식',
-    media: '네이버파워링크', query: '메디웰 구수한맛 30팩', registeredKeyword: '메디웰영양식',
+    media: '네이버파워링크', query: '부모님 영양식 추천', registeredKeyword: '성인영양식',
     spend: 9800000, impressions: 960000, clicks: 23040, conversions: 980, adRevenue: 51200000,
     prevRatio: { spend: 0.85, impressions: 0.88, clicks: 0.84, conversions: 0.80, adRevenue: 0.78 },
     recent14: { spend: 4900000, impressions: 485000, clicks: 11700, conversions: 510, adRevenue: 26600000, avgRank: 1.5 },
@@ -162,7 +162,7 @@ export const KEYWORD_RECORDS = [
   {
     id: 'kw11',
     business: '매일유업', channel: '스토어', brand: '아몬드브리즈', brandLine: '미분류(미등록 브랜드)', category: '아몬드음료',
-    media: '네이버쇼핑검색', query: '아몬드브리즈 언스위트 24입', registeredKeyword: null,
+    media: '네이버쇼핑검색', query: '다이어트 아몬드 음료', registeredKeyword: null,
     spend: 10200000, impressions: 1580000, clicks: 33180, conversions: 1620, adRevenue: 47800000,
     prevRatio: { spend: 0.93, impressions: 0.95, clicks: 0.92, conversions: 0.91, adRevenue: 0.89 },
     recent14: { spend: 5100000, impressions: 795000, clicks: 16800, conversions: 830, adRevenue: 24500000, avgRank: 1.9 },
@@ -176,7 +176,7 @@ export const KEYWORD_RECORDS = [
     // 1) 상품·가격 경쟁력 점검: CTR 유지, CVR 급락
     id: 'kw12',
     business: '매일유업', channel: '스토어', brand: '바리스타룰스', brandLine: '미분류(미등록 브랜드)', category: '커피',
-    media: '네이버쇼핑검색', query: '바리스타룰스 로어슈거 10입', registeredKeyword: null,
+    media: '네이버쇼핑검색', query: '저당 컵커피 추천', registeredKeyword: null,
     spend: 8900000, impressions: 1420000, clicks: 26980, conversions: 820, adRevenue: 23400000,
     prevRatio: { spend: 1.02, impressions: 1.00, clicks: 1.01, conversions: 1.34, adRevenue: 1.38 },
     recent14: { spend: 4450000, impressions: 710000, clicks: 13500, conversions: 375, adRevenue: 10800000, avgRank: 2.1 },
@@ -188,7 +188,7 @@ export const KEYWORD_RECORDS = [
     // 2) 노출 점검: 노출수 급감 + 평균 노출순위 하락 동반
     id: 'kw13',
     business: '셀렉스', channel: '자사몰', brand: '밀세라', brandLine: '미분류(미등록 브랜드)', category: '콜라겐',
-    media: '네이버파워링크', query: '저분자 콜라겐 세라마이드 추천', registeredKeyword: '저분자콜라겐',
+    media: '네이버파워링크', query: '저분자 콜라겐 추천', registeredKeyword: '저분자콜라겐',
     spend: 6800000, impressions: 820000, clicks: 15580, conversions: 490, adRevenue: 17900000,
     prevRatio: { spend: 1.18, impressions: 1.42, clicks: 1.38, conversions: 1.46, adRevenue: 1.52 },
     recent14: { spend: 3200000, impressions: 375000, clicks: 7120, conversions: 215, adRevenue: 7850000, avgRank: 4.8 },
@@ -200,7 +200,7 @@ export const KEYWORD_RECORDS = [
     // 3) 입찰·경쟁 점검: CVR 유지, CPC·CPA 상승
     id: 'kw14',
     business: '셀렉스', channel: '스토어', brand: '셀렉스', brandLine: '프로틴', category: '단백질 분말',
-    media: '네이버파워링크', query: '중장년 단백질 보충제 추천', registeredKeyword: '단백질보충제추천',
+    media: '네이버파워링크', query: '중장년 단백질 보충제', registeredKeyword: '단백질보충제추천',
     spend: 9400000, impressions: 1120000, clicks: 19040, conversions: 790, adRevenue: 31200000,
     prevRatio: { spend: 0.82, impressions: 1.01, clicks: 1.02, conversions: 1.03, adRevenue: 1.15 },
     recent14: { spend: 5100000, impressions: 560000, clicks: 9480, conversions: 392, adRevenue: 14900000, avgRank: 2.4 },
@@ -212,7 +212,7 @@ export const KEYWORD_RECORDS = [
     // 4) 소재 점검: 노출·순위 유지되나 CTR 하락
     id: 'kw15',
     business: '매일유업', channel: '스토어', brand: '매일', brandLine: '매일바이오', category: '요거트',
-    media: '네이버쇼핑검색', query: '무가당 그릭요거트 대용량', registeredKeyword: null,
+    media: '네이버쇼핑검색', query: '무가당 그릭요거트', registeredKeyword: null,
     spend: 7400000, impressions: 1360000, clicks: 19040, conversions: 740, adRevenue: 22100000,
     prevRatio: { spend: 1.05, impressions: 0.99, clicks: 1.31, conversions: 1.29, adRevenue: 1.32 },
     recent14: { spend: 3650000, impressions: 685000, clicks: 8900, conversions: 345, adRevenue: 10300000, avgRank: 2.2 },
@@ -224,7 +224,7 @@ export const KEYWORD_RECORDS = [
     // 5) 노출 점검 (순위 유지형 → 검색 수요 감소 점검)
     id: 'kw16',
     business: '매일유업', channel: '자사몰', brand: '매일', brandLine: '매일야채', category: '주스·과채음료',
-    media: '네이버파워링크', query: '매일야채 토마토 24팩', registeredKeyword: '매일야채토마토',
+    media: '네이버파워링크', query: '아침 야채주스 추천', registeredKeyword: '야채주스',
     spend: 4200000, impressions: 640000, clicks: 11520, conversions: 440, adRevenue: 12800000,
     prevRatio: { spend: 1.14, impressions: 1.28, clicks: 1.24, conversions: 1.27, adRevenue: 1.30 },
     recent14: { spend: 2050000, impressions: 298000, clicks: 5360, conversions: 204, adRevenue: 5900000, avgRank: 1.9 },
@@ -236,7 +236,7 @@ export const KEYWORD_RECORDS = [
     // 6) 상품·가격 경쟁력 점검 (두 번째 케이스: 오트 바리스타)
     id: 'kw17',
     business: '매일유업', channel: '자사몰', brand: '어메이징 오트', brandLine: '미분류(미등록 브랜드)', category: '오트음료',
-    media: '네이버쇼핑검색', query: '어메이징 오트 바리스타 950ml', registeredKeyword: null,
+    media: '네이버쇼핑검색', query: '홈카페 오트우유', registeredKeyword: null,
     spend: 6900000, impressions: 1080000, clicks: 20520, conversions: 720, adRevenue: 21800000,
     prevRatio: { spend: 1.01, impressions: 0.99, clicks: 1.00, conversions: 1.26, adRevenue: 1.29 },
     recent14: { spend: 3420000, impressions: 542000, clicks: 10280, conversions: 332, adRevenue: 10100000, avgRank: 2.0 },
@@ -250,7 +250,7 @@ export const KEYWORD_RECORDS = [
     // A) 특정 하루에 변동 집중 (단발 프로모션/라이브 급등)
     id: 'kw18',
     business: '매일유업', channel: '자사몰', brand: '상하', brandLine: '상하키친', category: '간편식',
-    media: '네이버쇼핑검색', query: '상하키친 비프카레 6입', registeredKeyword: null,
+    media: '네이버쇼핑검색', query: '프리미엄 레토르트 카레', registeredKeyword: null,
     spend: 3100000, impressions: 480000, clicks: 8160, conversions: 310, adRevenue: 11400000,
     prevRatio: { spend: 0.85, impressions: 0.88, clicks: 0.82, conversions: 0.72, adRevenue: 0.70 },
     recent14: { spend: 1680000, impressions: 252000, clicks: 4320, conversions: 175, adRevenue: 6600000, avgRank: 2.5 },
@@ -263,7 +263,7 @@ export const KEYWORD_RECORDS = [
     // B) 클릭·구매 표본 부족
     id: 'kw19',
     business: '매일유업', channel: '스토어', brand: '루어팍', brandLine: '미분류(미등록 브랜드)', category: '버터',
-    media: '네이버파워링크', query: '루어팍 무염 발효버터 200g', registeredKeyword: '루어팍버터',
+    media: '네이버파워링크', query: '베이킹 무염 발효버터', registeredKeyword: '발효버터',
     spend: 980000, impressions: 142000, clicks: 1850, conversions: 24, adRevenue: 3420000,
     prevRatio: { spend: 0.92, impressions: 0.94, clicks: 0.90, conversions: 0.79, adRevenue: 0.81 },
     recent14: { spend: 460000, impressions: 68000, clicks: 890, conversions: 11, adRevenue: 1580000, avgRank: 3.1 },
@@ -276,7 +276,7 @@ export const KEYWORD_RECORDS = [
     // C) 비교 자료 부족 / 분모 0 지표 (신규 등록 검색어)
     id: 'kw20',
     business: '셀렉스', channel: '자사몰', brand: '셀렉스', brandLine: '프로틴', category: '비타민',
-    media: '네이버파워링크', query: '셀렉스 올인원 멀티비타민 60정', registeredKeyword: '셀렉스멀티비타민',
+    media: '네이버파워링크', query: '직장인 멀티비타민 추천', registeredKeyword: '멀티비타민',
     spend: 1240000, impressions: 184000, clicks: 2760, conversions: 42, adRevenue: 4380000,
     prevRatio: { spend: 0, impressions: 0, clicks: 0, conversions: 0, adRevenue: 0 },
     recent14: { spend: 1240000, impressions: 184000, clicks: 2760, conversions: 42, adRevenue: 4380000, avgRank: 2.2 },
