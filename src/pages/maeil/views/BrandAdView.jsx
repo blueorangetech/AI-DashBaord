@@ -282,9 +282,9 @@ export default function BrandAdView({
           <table className="ml-table">
             <thead>
               <tr>
-                <th>브랜드</th>
-                <th>브랜드라인</th>
-                <th>상품</th>
+                <th className="ml-text-left">브랜드</th>
+                <th className="ml-text-left">브랜드라인</th>
+                <th className="ml-text-left">상품</th>
                 <th>노출</th>
                 <th>클릭</th>
                 <th>CTR</th>
@@ -305,7 +305,7 @@ export default function BrandAdView({
                       <strong>{r.brand}</strong>
                     </div>
                   </td>
-                  <td>{r.brandLine}</td>
+                  <td className="ml-text-left">{r.brandLine}</td>
                   <td className="ml-text-left ml-product-col" title={r.product}>{r.product}</td>
                   <td>{formatNumber(r.impressions)}</td>
                   <td>{formatNumber(r.clicks)}</td>

@@ -34,6 +34,12 @@ export const MENU_TREE = [
             desc: '광고 매체별 운영 현황 및 효율 분석을 통한 매체 믹스 최적화 지원',
           },
           {
+            id: 'ad-keyword',
+            label: '검색어별 분석',
+            icon: 'search',
+            desc: '실제 검색어별 고효율 TOP 10, 최근 14일 상승·하락 추세 및 AI 점검 제안 조회',
+          },
+          {
             id: 'ad-product',
             label: '상품별 분석',
             icon: 'inventory_2',
@@ -122,10 +128,36 @@ export const MENU_TREE = [
     ],
   },
   {
+    id: 'ai-studio',
+    label: 'AI 소재 제작',
+    icon: 'auto_awesome',
+    groups: [
+      {
+        id: 'ai-studio-items',
+        label: 'AI 소재 제작',
+        icon: 'auto_awesome',
+        flat: true,
+        items: [
+          {
+            id: 'ai-creative-studio',
+            label: 'AI 크리에이티브 스튜디오',
+            icon: 'auto_fix_high',
+            desc: '매일유업·셀렉스 상품 누끼 합성, 이미지 확장·비율조정, 소재 베리에이션 및 영상 제작 UI',
+          },
+          {
+            id: 'ai-asset-library',
+            label: '에셋 라이브러리',
+            icon: 'photo_library',
+            desc: '매일유업 전용(maeil)으로 저장된 생성·업로드 광고 소재 에셋 관리 및 다운로드',
+          },
+        ],
+      },
+    ],
+  },
+  {
     id: 'communication',
     label: '커뮤니케이션',
     icon: 'forum',
-    upcoming: true,
     groups: [
       {
         id: 'communication-items',
@@ -134,18 +166,16 @@ export const MENU_TREE = [
         flat: true,
         items: [
           {
+            id: 'comm-brandsearch',
+            label: '브랜드검색 일정',
+            icon: 'calendar_month',
+            desc: '상품·기기별 네이버 브랜드검색 계약 기간과 소재 교체 일정을 월간 타임라인으로 관리',
+          },
+          {
             id: 'comm-board',
             label: '리포트 게시판',
             icon: 'description',
-            upcoming: true,
-            desc: '월간·주간 정기 리포트 및 캠페인 리뷰 문서 아카이브',
-          },
-          {
-            id: 'comm-work',
-            label: '업무 커뮤니케이션',
-            icon: 'chat',
-            upcoming: true,
-            desc: '운영 이슈 공유, 소재 피드백 및 미디어 플랜 협의 게시판',
+            desc: '매일 업로드되는 데일리 운영 리포트, 규격화된 일일 보고 표 및 광고주 답글 협업 게시판',
           },
         ],
       },
@@ -286,6 +316,63 @@ export const SALES_DIMENSION_OPTIONS = [
   { id: 'category', label: '카테고리' },
   { id: 'brand', label: '브랜드' },
   { id: 'brandLine', label: '브랜드라인' },
+  { id: 'inflow', label: '유입경로' },
+];
+
+// 5) 실 매출 분석 유입경로 표준 7개 분류 (그림 3 예시 팔레트 반영)
+export const INFLOW_CHANNELS = [
+  { id: 'naver-service', label: '네이버 서비스', color: '#14B8C4', isAd: false },
+  { id: 'naver-search', label: '네이버 검색', color: '#F97316', isAd: false },
+  { id: 'naver-ad', label: '네이버 광고', color: '#7C3AED', isAd: true },
+  { id: 'external-mkt', label: '네이버 광고 외 마케팅채널', color: '#004EA2', isAd: true },
+  { id: 'direct', label: '직유입', color: '#16A34A', isAd: false },
+  { id: 'naver-external', label: '네이버 외부', color: '#EAB308', isAd: false },
+  { id: 'custom', label: '사용자 정의', color: '#EC4899', isAd: false },
+];
+
+// 4) 광고 소재 분석 6대 표준 속성 체계
+export const CREATIVE_FORMATS = [
+  '캐러셀',
+  '컬렉션',
+  '카탈로그',
+  '단일이미지',
+  '(동영상/GIF)',
+  'Mix',
+];
+
+export const CREATIVE_SPECS = [
+  '스마트채널',
+  '스페셜DA',
+  '1:1',
+  '4:1',
+  '4:5',
+  '9:16',
+  '16:9',
+];
+
+export const CREATIVE_USPS = [
+  '저당',
+  '식단관리',
+  '맛',
+  '트렌드',
+  '식사대용',
+  '카페',
+];
+
+export const CREATIVE_TYPES = [
+  '브랜딩형',
+  '네이티브형',
+  '정보전달형',
+  '프로모션형',
+];
+
+export const CREATIVE_IMAGE_TYPES = [
+  '제품단독컷',
+  '제품단체컷',
+  '연출컷',
+  '인물컷',
+  '일러스트·그래픽',
+  '이미지없음',
 ];
 
 // 매일유업·셀렉스 브랜드 컬러 및 CI 메타데이터

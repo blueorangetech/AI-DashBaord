@@ -3,6 +3,8 @@ import {
   ResponsiveContainer,
   LineChart,
   Line,
+  BarChart,
+  Bar,
   XAxis,
   YAxis,
   CartesianGrid,
@@ -11,9 +13,10 @@ import {
 } from 'recharts';
 import ComparisonTable from '../components/ComparisonTable';
 import AiInsightCard from '../components/AiInsightCard';
+import { SingleSelect } from '../components/MultiSelectFilter';
 import { SALES_TARGET_BASE } from '../data/mockData';
-import { PERIOD_PRESETS } from '../data/constants';
-import { buildMonthlyTrend, groupByDimension } from '../utils/aggregation';
+import { PERIOD_PRESETS, INFLOW_CHANNELS } from '../data/constants';
+import { buildMonthlyTrend, buildInflowDailyTrend, groupByDimension } from '../utils/aggregation';
 import { downloadTableExcel } from '../utils/exportExcel';
 import {
   formatCompactAxis,
@@ -32,6 +35,44 @@ const SALES_TREND_METRICS = [
   { id: 'quantity', label: '판매수량', currKey: 'currQuantity', prevKey: 'prevQuantity', type: 'count' },
   { id: 'mer', label: 'MER', currKey: 'currMer', prevKey: 'prevMer', type: 'roas' },
 ];
+
+const INFLOW_METRICS = [
+  { id: 'actualRevenue', label: '판매금액(총)', type: 'money' },
+  { id: 'orders', label: '주문수', type: 'count' },
+  { id: 'quantity', label: '판매수량', type: 'count' },
+];
+
+function InflowTooltip({ active, payload, label, metric }) {
+  if (!active || !payload?.length) return null;
+  const rows = [...payload]
+    .filter(p => p.value != null)
+    .sort((a, b) => (b.value || 0) - (a.value || 0));
+  const totalVal = rows.reduce((s, r) => s + (r.value || 0), 0);
+  const fmt = val =>
+    metric.type === 'money'
+      ? formatMoneyCompact(val)
+      : `${formatNumber(val)}${metric.id === 'orders' ? '건' : '개'}`;
+
+  return (
+    <div className="ml-inflow-tooltip">
+      <div className="ml-inflow-tooltip-head">
+        <strong>{label}</strong>
+        <span>합계 {fmt(totalVal)}</span>
+      </div>
+      <ul className="ml-inflow-tooltip-list">
+        {rows.map(entry => (
+          <li key={entry.dataKey}>
+            <span className="ml-inflow-tt-name">
+              <i style={{ background: entry.color }} />
+              {entry.name}
+            </span>
+            <strong>{fmt(entry.value)}</strong>
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
+}
 
 function MiniKpi({ label, value, prevText, diffText, isPositive, highlight = false, icon }) {
   return (
@@ -58,6 +99,8 @@ export default function IntegratedSalesView({
   total,
   filters,
   hasCompare,
+  periodStart,
+  periodEnd,
   periodLabel,
   compareLabel,
   compareShort,
@@ -66,8 +109,14 @@ export default function IntegratedSalesView({
   onAskAi,
 }) {
   const [trendMetric, setTrendMetric] = useState('actualRevenue');
+  const [inflowMetric, setInflowMetric] = useState('actualRevenue');
   const activeMetric = SALES_TREND_METRICS.find(m => m.id === trendMetric) || SALES_TREND_METRICS[0];
+  const activeInflowMetric = INFLOW_METRICS.find(m => m.id === inflowMetric) || INFLOW_METRICS[0];
   const monthlyData = useMemo(() => buildMonthlyTrend(rows), [rows]);
+  const inflowDailyData = useMemo(
+    () => buildInflowDailyTrend(rows, periodStart, periodEnd, inflowMetric),
+    [rows, periodStart, periodEnd, inflowMetric]
+  );
 
   const { current, previous, diff } = total;
 
@@ -255,6 +304,71 @@ export default function IntegratedSalesView({
         </div>
       </section>
 
+      {/* 유입경로별 성과 추이 (조회기간 전용 누적 세로 막대그래프) */}
+      <section className="ml-panel">
+        <div className="ml-panel-head">
+          <div>
+            <h2>유입경로별 성과 추이</h2>
+            <p>선택한 조회기간({periodLabel})의 일별 유입경로별 {activeInflowMetric.label} 누적 추이 (비교기간 미포함)</p>
+          </div>
+          <div className="ml-panel-actions">
+            <span className="ml-pill">조회기간 전용 · {inflowDailyData.length}일</span>
+            <SingleSelect
+              compact
+              label="유입경로 추이 지표"
+              value={inflowMetric}
+              onChange={setInflowMetric}
+              options={INFLOW_METRICS}
+            />
+          </div>
+        </div>
+        <div className="ml-chart-wrap" style={{ height: 320 }}>
+          <ResponsiveContainer width="100%" height="100%">
+            <BarChart data={inflowDailyData} margin={{ top: 12, right: 20, left: 10, bottom: 8 }}>
+              <CartesianGrid strokeDasharray="3 3" stroke="#e9eef6" vertical={false} />
+              <XAxis
+                dataKey="date"
+                tick={{ fill: '#64748b', fontSize: 11 }}
+                axisLine={{ stroke: '#e2e8f0' }}
+                tickLine={false}
+                interval={inflowDailyData.length > 16 ? Math.ceil(inflowDailyData.length / 12) - 1 : 0}
+              />
+              <YAxis
+                tickFormatter={v => formatCompactAxis(v, activeInflowMetric.type === 'money')}
+                tick={{ fill: '#64748b', fontSize: 12 }}
+                axisLine={false}
+                tickLine={false}
+                width={66}
+              />
+              <Tooltip
+                content={<InflowTooltip metric={activeInflowMetric} />}
+                cursor={{ fill: '#eaf2fb70' }}
+              />
+              <Legend
+                iconType="circle"
+                iconSize={9}
+                wrapperStyle={{ fontSize: 12, paddingTop: 10 }}
+              />
+              {[...INFLOW_CHANNELS].reverse().map((ch, idx, arr) => (
+                <Bar
+                  key={ch.id}
+                  dataKey={ch.label}
+                  name={ch.label}
+                  stackId="inflow"
+                  fill={ch.color}
+                  maxBarSize={38}
+                  radius={idx === arr.length - 1 ? [4, 4, 0, 0] : [0, 0, 0, 0]}
+                />
+              ))}
+            </BarChart>
+          </ResponsiveContainer>
+        </div>
+        <div className="ml-chart-foot">
+          <span>7개 표준 유입경로 기준 일별 누적 합계 · 막대에 마우스를 올리면 일자별 경로 상세 수치를 확인할 수 있습니다.</span>
+          <span>조회기간: {periodLabel}</span>
+        </div>
+      </section>
+
       {/* 월 매출 목표 달성 현황 (진행률 그래프 + 표) */}
       <section className="ml-panel">
         <div className="ml-panel-head">
@@ -321,10 +435,10 @@ export default function IntegratedSalesView({
         </div>
       </section>
 
-      {/* 분류별 성과 비교 (유입경로 제외) */}
+      {/* 분류별 성과 비교 (유입경로 포함) */}
       <ComparisonTable
         title="분류별 실매출 성과 비교"
-        subtitle="사업구분·판매채널·카테고리·브랜드·브랜드라인별 비교기 / 당기 / 증감 3행 비교"
+        subtitle="사업구분·판매채널·카테고리·브랜드·브랜드라인·유입경로별 비교기 / 당기 / 증감 3행 비교"
         rows={rows}
         mode="sales"
         defaultDimension="business"

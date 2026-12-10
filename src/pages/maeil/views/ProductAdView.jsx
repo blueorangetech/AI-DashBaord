@@ -9,7 +9,6 @@ import {
   Tooltip,
   Cell,
 } from 'recharts';
-import KpiCompareCards from '../components/KpiCompareCards';
 import AiInsightCard from '../components/AiInsightCard';
 import { computeMetrics } from '../utils/aggregation';
 import { downloadTableExcel } from '../utils/exportExcel';
@@ -71,11 +70,9 @@ function SkuDetailTooltip({ active, payload, metric }) {
 
 export default function ProductAdView({
   rows,
-  total,
   hasCompare,
   periodLabel,
   compareLabel,
-  compareShort,
   filterSummary,
   onNotify,
   onAskAi,
@@ -221,8 +218,6 @@ export default function ProductAdView({
 
   return (
     <div className="ml-view">
-      <KpiCompareCards total={total} hasCompare={hasCompare} compareShort={compareShort} />
-
       <section className="ml-panel">
         <div className="ml-panel-head">
           <div>
@@ -305,8 +300,8 @@ export default function ProductAdView({
           <table className="ml-table">
             <thead>
               <tr>
-                <th>상품</th>
-                <th>SKU</th>
+                <th className="ml-text-left">상품</th>
+                <th className="ml-text-left">SKU</th>
                 <th>노출</th>
                 <th>클릭</th>
                 <th>CTR</th>

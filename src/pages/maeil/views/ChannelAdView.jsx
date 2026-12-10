@@ -225,9 +225,9 @@ export default function ChannelAdView({
           <table className="ml-table">
             <thead>
               <tr>
-                <th>판매채널</th>
-                <th>매체</th>
-                <th>브랜드</th>
+                <th className="ml-text-left">판매채널</th>
+                <th className="ml-text-left">매체</th>
+                <th className="ml-text-left">브랜드</th>
                 <th>노출</th>
                 <th>클릭</th>
                 <th>CTR</th>
@@ -247,13 +247,13 @@ export default function ChannelAdView({
                       {r.channel === '스토어' ? '네이버 스토어' : r.channel}
                     </span>
                   </td>
-                  <td>
+                  <td className="ml-text-left">
                     <div className="ml-cell-flex">
                       <MediaLogo media={r.media} size={18} />
                       <span>{r.media}</span>
                     </div>
                   </td>
-                  <td>
+                  <td className="ml-text-left">
                     <div className="ml-cell-flex">
                       <BrandBadge brand={r.brand} size={20} />
                       <strong>{r.brand}</strong>

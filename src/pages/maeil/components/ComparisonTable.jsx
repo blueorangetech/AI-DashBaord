@@ -188,12 +188,15 @@ export default function ComparisonTable({
     </tbody>
   );
 
-  const renderSalesRows = (key, label, agg, share, prevShare, sharePp, isTotal = false) => (
+  const renderSalesRows = (key, label, agg, share, prevShare, sharePp, isTotal = false, color = null) => (
     <tbody key={key} className={isTotal ? 'ml-tbody-total' : 'ml-tbody-group'}>
       {hasCompare && agg.previous && (
         <tr className="ml-row-prev">
           <td rowSpan={rowSpan} className="ml-dim-cell">
-            <strong>{label}</strong>
+            <span className="ml-dim-label-wrap">
+              {color && <i className="ml-inflow-dot" style={{ background: color }} />}
+              <strong>{label}</strong>
+            </span>
           </td>
           <td className="ml-period-cell"><span className="ml-row-tag prev">{compareShort}</span></td>
           <td>{formatMoney(agg.previous.spend)}</td>
@@ -208,7 +211,10 @@ export default function ComparisonTable({
       <tr className="ml-row-curr">
         {!hasCompare && (
           <td className="ml-dim-cell">
-            <strong>{label}</strong>
+            <span className="ml-dim-label-wrap">
+              {color && <i className="ml-inflow-dot" style={{ background: color }} />}
+              <strong>{label}</strong>
+            </span>
           </td>
         )}
         <td className="ml-period-cell"><span className="ml-row-tag curr">당기</span></td>
@@ -299,7 +305,7 @@ export default function ComparisonTable({
             <>
               {renderSalesRows('total', '전체 합계', total, 100, hasCompare ? 100 : null, 0, true)}
               {items.map(item =>
-                renderSalesRows(item.key, item.label, item, item.salesShare, item.prevSalesShare, item.salesSharePp)
+                renderSalesRows(item.key, item.label, item, item.salesShare, item.prevSalesShare, item.salesSharePp, false, item.color)
               )}
             </>
           ) : (

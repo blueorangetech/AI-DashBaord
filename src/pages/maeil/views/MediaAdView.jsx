@@ -252,8 +252,8 @@ export default function MediaAdView({
           <table className="ml-table">
             <thead>
               <tr>
-                <th>매체</th>
-                <th>브랜드</th>
+                <th className="ml-text-left">매체</th>
+                <th className="ml-text-left">브랜드</th>
                 <th>노출</th>
                 <th>클릭</th>
                 <th>CTR</th>
@@ -274,7 +274,7 @@ export default function MediaAdView({
                       <strong>{r.media}</strong>
                     </div>
                   </td>
-                  <td>
+                  <td className="ml-text-left">
                     <div className="ml-cell-flex">
                       <BrandBadge brand={r.brand} size={20} />
                       <span>{r.brand}</span>

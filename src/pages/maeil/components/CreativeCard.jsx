@@ -30,18 +30,21 @@ export default function CreativeCard({ item, hasCompare, compareShort }) {
     );
   };
 
+  const brandLineDisplay =
+    item.brandLine && item.brandLine !== '미분류(미등록 브랜드)' ? item.brandLine : '미분류';
+
   return (
     <div className={`ml-creative-card ml-flip-container${isFlipped ? ' flipped' : ''}`}>
       <div className="ml-flip-inner">
-        {/* 앞면: 공식 광고 소재 썸네일 + 핵심 요약 지표 (가독성 중심) */}
+        {/* 앞면: 공식 광고 소재 썸네일 + 7대 분류 속성 + 핵심 요약 지표 */}
         <div className="ml-flip-front">
           <div className="ml-cr-thumb" onClick={toggleFlip} title="클릭하여 상세 비교 지표 확인">
             <BrandCiVisual
               brand={item.brand}
               brandLine={item.brandLine}
-              format={item.format}
+              format={`${item.creativeFormat || item.format} · ${item.creativeSpec || '1:1'}`}
               tags={item.tags}
-              image={item.image}
+              image={item.imageType === '이미지없음' ? null : item.image}
               alt={item.title}
               compact
             />
@@ -57,6 +60,18 @@ export default function CreativeCard({ item, hasCompare, compareShort }) {
             </div>
 
             <h3 className="ml-cr-title" title={item.title}>{item.title}</h3>
+
+            {/* 7대 표준 소재 속성 (소재포맷 / 소재규격 / 브랜드 / 브랜드라인 / USP / 소재구분 / 이미지구분) */}
+            <div className="ml-cr-attr-grid" aria-label="소재 분류 속성">
+              <span className="ml-cr-attr-chip primary" title="USP">USP · {item.usp}</span>
+              <span className="ml-cr-attr-chip teal" title="소재구분">{item.creativeType}</span>
+              <span className="ml-cr-attr-chip" title="이미지구분">{item.imageType}</span>
+              <span className="ml-cr-attr-chip" title="소재포맷">{item.creativeFormat || item.format}</span>
+              <span className="ml-cr-attr-chip" title="소재규격">{item.creativeSpec}</span>
+              <span className="ml-cr-attr-chip brand" title="브랜드 / 브랜드라인">
+                {item.brand} / {brandLineDisplay}
+              </span>
+            </div>
 
             {/* 핵심 2대 지표 하이라이트 박스 */}
             <div className="ml-cr-hero-grid">

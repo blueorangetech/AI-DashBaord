@@ -1,5 +1,6 @@
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
+import ImageLibrary from '../../features/image-library';
 import {
   MENU_TREE,
   FLAT_MENU_ITEMS,
@@ -19,6 +20,7 @@ import IntegratedAdView from './views/IntegratedAdView';
 import BrandAdView from './views/BrandAdView';
 import ChannelAdView from './views/ChannelAdView';
 import MediaAdView from './views/MediaAdView';
+import KeywordAdView from './views/KeywordAdView';
 import ProductAdView from './views/ProductAdView';
 import CreativeAdView from './views/CreativeAdView';
 import IntegratedSalesView from './views/IntegratedSalesView';
@@ -28,7 +30,9 @@ import CompetitorMonitorView from './views/CompetitorMonitorView';
 import SearchTrendView from './views/SearchTrendView';
 import UrlMonitorView from './views/UrlMonitorView';
 import AnomalyMonitorView from './views/AnomalyMonitorView';
-import ComingSoonView from './views/ComingSoonView';
+import MaeilCreativeStudioView from './views/MaeilCreativeStudioView';
+import BrandSearchScheduleView from './views/BrandSearchScheduleView';
+import ReportBoardView from './views/ReportBoardView';
 import './styles.css';
 
 const DEFAULT_FILTERS = {
@@ -58,6 +62,7 @@ export default function MaeilDashboard() {
   const [openSections, setOpenSections] = useState({
     report: true,
     monitoring: true,
+    'ai-studio': true,
     communication: true,
   });
   const [openGroups, setOpenGroups] = useState({
@@ -70,6 +75,20 @@ export default function MaeilDashboard() {
   const [drawerOpen, setDrawerOpen] = useState(false);
   const [drawerPrompt, setDrawerPrompt] = useState('');
   const [conversations, setConversations] = useState(INITIAL_CHAT_HISTORY);
+  const [studioMounted, setStudioMounted] = useState(activeView === 'ai-creative-studio');
+
+  useEffect(() => {
+    if (activeView === 'ai-creative-studio') {
+      setStudioMounted(true);
+    }
+  }, [activeView]);
+
+  useEffect(() => {
+    document.body.classList.add('ml-theme-active');
+    return () => {
+      document.body.classList.remove('ml-theme-active');
+    };
+  }, []);
 
   const activeMenuItem = useMemo(
     () => FLAT_MENU_ITEMS.find(m => m.id === activeView) || FLAT_MENU_ITEMS[0],
@@ -147,6 +166,8 @@ export default function MaeilDashboard() {
     total,
     filters,
     hasCompare,
+    periodStart,
+    periodEnd,
     periodLabel,
     compareLabel,
     compareShort,
@@ -157,12 +178,10 @@ export default function MaeilDashboard() {
 
   const isChatPage = activeView === 'ai-chat';
   const isMonitoringPage = activeMenuItem.sectionId === 'monitoring';
-  const isUpcomingPage = Boolean(activeMenuItem.upcoming);
+  const isAiStudioPage = activeMenuItem.sectionId === 'ai-studio';
+  const isCommunicationPage = activeMenuItem.sectionId === 'communication';
 
   const renderView = () => {
-    if (isUpcomingPage) {
-      return <ComingSoonView menuItem={activeMenuItem} onGoReport={() => selectMenu('ad-integrated')} />;
-    }
     switch (activeView) {
       case 'ad-integrated':
         return <IntegratedAdView {...sharedViewProps} />;
@@ -172,6 +191,8 @@ export default function MaeilDashboard() {
         return <ChannelAdView {...sharedViewProps} />;
       case 'ad-media':
         return <MediaAdView {...sharedViewProps} />;
+      case 'ad-keyword':
+        return <KeywordAdView {...sharedViewProps} />;
       case 'ad-product':
         return <ProductAdView {...sharedViewProps} />;
       case 'ad-creative':
@@ -215,6 +236,18 @@ export default function MaeilDashboard() {
         );
       case 'mon-anomaly':
         return <AnomalyMonitorView onNotify={showNotice} onAskAi={handleAskAi} />;
+      case 'ai-creative-studio':
+        return null;
+      case 'ai-asset-library':
+        return (
+          <section className="ml-playground-library-card" aria-label="매일유업 에셋 라이브러리">
+            <ImageLibrary pageName="maeil" customTitle="매일유업 에셋 라이브러리" />
+          </section>
+        );
+      case 'comm-brandsearch':
+        return <BrandSearchScheduleView onNotify={showNotice} />;
+      case 'comm-board':
+        return <ReportBoardView onNotify={showNotice} />;
       default:
         return <IntegratedAdView {...sharedViewProps} />;
     }
@@ -356,22 +389,20 @@ export default function MaeilDashboard() {
         </header>
 
         <div className={`ml-content${isChatPage ? ' is-chat' : ''}`}>
-          {!isUpcomingPage && (
-            <div className="ml-page-header">
-              <div>
-                <h1>{activeMenuItem.label}</h1>
-                <p>{activeMenuItem.desc}</p>
-              </div>
-              {!isChatPage && (
-                <div className="ml-page-meta">
-                  <span>기준 통화: KRW (원)</span>
-                  <span>집계 기준: KST</span>
-                </div>
-              )}
+          <div className="ml-page-header">
+            <div>
+              <h1>{activeMenuItem.label}</h1>
+              <p>{activeMenuItem.desc}</p>
             </div>
-          )}
+            {!isChatPage && !isAiStudioPage && !isCommunicationPage && (
+              <div className="ml-page-meta">
+                <span>기준 통화: KRW (원)</span>
+                <span>집계 기준: KST</span>
+              </div>
+            )}
+          </div>
 
-          {!isUpcomingPage && !isChatPage && !isMonitoringPage && (
+          {!isChatPage && !isMonitoringPage && !isAiStudioPage && !isCommunicationPage && (
             <GlobalFilterBar
               filters={filters}
               onChange={setFilters}
@@ -383,6 +414,12 @@ export default function MaeilDashboard() {
                 setDrawerOpen(true);
               }}
             />
+          )}
+
+          {studioMounted && (
+            <div className="ml-playground-stage" hidden={activeView !== 'ai-creative-studio'}>
+              <MaeilCreativeStudioView pageName="maeil" />
+            </div>
           )}
 
           {renderView()}

@@ -1,5 +1,5 @@
 import { AD_RECORDS, MONTHLY_WEIGHTS } from '../data/mockData';
-import { PERIOD_PRESETS, COMPARE_PRESETS } from '../data/constants';
+import { PERIOD_PRESETS, COMPARE_PRESETS, INFLOW_CHANNELS } from '../data/constants';
 import { safeDiv, calcDiff, calcGrowthRate } from './format';
 
 export function filterAdRecords(filters) {
@@ -131,7 +131,147 @@ export function aggregateRecords(rows, hasCompare = true) {
   return { current, previous, diff };
 }
 
+// 판매채널별 7대 유입경로 실매출·주문·판매수량 분배 가중치 (합계 = 1.0)
+const INFLOW_SHARE_BY_CHANNEL = {
+  스토어: {
+    '네이버 서비스': { curr: 0.31, prev: 0.30 },
+    '네이버 검색': { curr: 0.22, prev: 0.23 },
+    '네이버 광고': { curr: 0.19, prev: 0.17 },
+    '네이버 광고 외 마케팅채널': { curr: 0.10, prev: 0.10 },
+    직유입: { curr: 0.08, prev: 0.09 },
+    '네이버 외부': { curr: 0.06, prev: 0.07 },
+    '사용자 정의': { curr: 0.04, prev: 0.04 },
+  },
+  자사몰: {
+    '네이버 서비스': { curr: 0.07, prev: 0.08 },
+    '네이버 검색': { curr: 0.15, prev: 0.16 },
+    '네이버 광고': { curr: 0.17, prev: 0.16 },
+    '네이버 광고 외 마케팅채널': { curr: 0.29, prev: 0.26 },
+    직유입: { curr: 0.19, prev: 0.21 },
+    '네이버 외부': { curr: 0.06, prev: 0.06 },
+    '사용자 정의': { curr: 0.07, prev: 0.07 },
+  },
+};
+
+const NAVER_AD_MEDIA = new Set([
+  '네이버파워링크',
+  '네이버쇼핑검색',
+  '네이버브랜드검색',
+  '네이버GFA',
+]);
+
+function groupByInflowChannel(rows, hasCompare = true, sortMetric = 'actualRevenue') {
+  const total = aggregateRecords(rows, hasCompare);
+  const buckets = new Map(
+    INFLOW_CHANNELS.map(ch => [
+      ch.label,
+      {
+        curr: { spend: 0, impressions: 0, clicks: 0, conversions: 0, adRevenue: 0, actualRevenue: 0, orders: 0, quantity: 0 },
+        prev: { spend: 0, impressions: 0, clicks: 0, conversions: 0, adRevenue: 0, actualRevenue: 0, orders: 0, quantity: 0 },
+      },
+    ])
+  );
+
+  for (const row of rows) {
+    const shares = INFLOW_SHARE_BY_CHANNEL[row.channel] || INFLOW_SHARE_BY_CHANNEL.스토어;
+    const adChannel = NAVER_AD_MEDIA.has(row.media) ? '네이버 광고' : '네이버 광고 외 마케팅채널';
+
+    const adBucket = buckets.get(adChannel);
+    if (adBucket) {
+      adBucket.curr.spend += row.spend;
+      adBucket.curr.impressions += row.impressions;
+      adBucket.curr.clicks += row.clicks;
+      adBucket.curr.conversions += row.conversions;
+      adBucket.curr.adRevenue += row.adRevenue;
+      if (hasCompare && row.prevSpend != null) {
+        adBucket.prev.spend += row.prevSpend;
+        adBucket.prev.impressions += row.prevImpressions;
+        adBucket.prev.clicks += row.prevClicks;
+        adBucket.prev.conversions += row.prevConversions;
+        adBucket.prev.adRevenue += row.prevAdRevenue;
+      }
+    }
+
+    for (const ch of INFLOW_CHANNELS) {
+      const w = shares[ch.label] || { curr: 0, prev: 0 };
+      const b = buckets.get(ch.label);
+      b.curr.actualRevenue += Math.round(row.actualRevenue * w.curr);
+      b.curr.orders += Math.round(row.orders * w.curr);
+      b.curr.quantity += Math.round(row.quantity * w.curr);
+      if (hasCompare && row.prevActualRevenue != null) {
+        b.prev.actualRevenue += Math.round(row.prevActualRevenue * w.prev);
+        b.prev.orders += Math.round(row.prevOrders * w.prev);
+        b.prev.quantity += Math.round(row.prevQuantity * w.prev);
+      }
+    }
+  }
+
+  // 반올림 오차 보정 (최대 유입경로에 합계 정합성 맞춤)
+  const keys = ['actualRevenue', 'orders', 'quantity'];
+  const bucketList = [...buckets.values()];
+  if (bucketList.length > 0 && rows.length > 0) {
+    const anchor = bucketList.reduce((max, b) => (b.curr.actualRevenue > max.curr.actualRevenue ? b : max), bucketList[0]);
+    for (const k of keys) {
+      const currSum = bucketList.reduce((s, b) => s + b.curr[k], 0);
+      anchor.curr[k] += total.current[k] - currSum;
+      if (hasCompare && total.previous) {
+        const prevSum = bucketList.reduce((s, b) => s + b.prev[k], 0);
+        anchor.prev[k] += total.previous[k] - prevSum;
+      }
+    }
+  }
+
+  const items = INFLOW_CHANNELS.map(ch => {
+    const b = buckets.get(ch.label);
+    const current = computeMetrics(b.curr);
+    const previous = hasCompare ? computeMetrics(b.prev) : null;
+    const diff = hasCompare
+      ? {
+        spend: calcDiff(current.spend, previous.spend),
+        spendRate: calcGrowthRate(current.spend, previous.spend),
+        actualRevenue: calcDiff(current.actualRevenue, previous.actualRevenue),
+        actualRevenueRate: calcGrowthRate(current.actualRevenue, previous.actualRevenue),
+        orders: calcDiff(current.orders, previous.orders),
+        ordersRate: calcGrowthRate(current.orders, previous.orders),
+        quantity: calcDiff(current.quantity, previous.quantity),
+        quantityRate: calcGrowthRate(current.quantity, previous.quantity),
+        aov: calcDiff(current.aov, previous.aov),
+        aovRate: calcGrowthRate(current.aov, previous.aov),
+        merPp: current.mer != null && previous.mer != null ? current.mer - previous.mer : null,
+      }
+      : null;
+
+    const salesShare = total.current.actualRevenue ? (current.actualRevenue / total.current.actualRevenue) * 100 : 0;
+    const prevSalesShare =
+      hasCompare && total.previous?.actualRevenue
+        ? (previous.actualRevenue / total.previous.actualRevenue) * 100
+        : null;
+
+    return {
+      key: ch.label,
+      label: ch.label,
+      color: ch.color,
+      isAd: ch.isAd,
+      current,
+      previous,
+      diff,
+      salesShare,
+      prevSalesShare,
+      salesSharePp: prevSalesShare != null ? salesShare - prevSalesShare : null,
+      spendShare: total.current.spend ? (current.spend / total.current.spend) * 100 : 0,
+      prevSpendShare: hasCompare && total.previous?.spend ? (previous.spend / total.previous.spend) * 100 : null,
+      spendSharePp: null,
+    };
+  });
+
+  items.sort((a, b) => (b.current[sortMetric] || 0) - (a.current[sortMetric] || 0));
+  return { items, total };
+}
+
 export function groupByDimension(rows, dimensionKey, hasCompare = true, sortMetric = 'adRevenue') {
+  if (dimensionKey === 'inflow') {
+    return groupByInflowChannel(rows, hasCompare, sortMetric);
+  }
   const map = new Map();
   for (const row of rows) {
     const key = row[dimensionKey] || '미분류';
@@ -206,6 +346,51 @@ export function buildMonthlyTrend(rows) {
       currMer: currSpend ? Math.round((currActRev / currSpend) * 100) : 0,
       prevMer: prevSpend ? Math.round((prevActRev / prevSpend) * 100) : 0,
     };
+  });
+}
+
+// 조회기간 한정 일별 유입경로 성과 추이 (실 매출 분석 > 통합 매출 현황)
+export function buildInflowDailyTrend(rows, periodStart, periodEnd, metricKey = 'actualRevenue') {
+  const { items } = groupByInflowChannel(rows, false, 'actualRevenue');
+  const start = new Date(`${periodStart || '2026-11-01'}T00:00:00`);
+  const end = new Date(`${periodEnd || '2026-11-30'}T00:00:00`);
+  const validRange = !Number.isNaN(start.getTime()) && !Number.isNaN(end.getTime()) && end >= start;
+  const totalDays = validRange ? Math.min(62, Math.max(1, Math.round((end - start) / 86400000) + 1)) : 14;
+
+  // 요일 + 월초/중순 프로모션 파형 가중치
+  const dayWeights = [];
+  for (let i = 0; i < totalDays; i++) {
+    const d = new Date(start.getTime() + i * 86400000);
+    const dow = d.getDay();
+    const dom = d.getDate();
+    const dowFactor = dow === 0 || dow === 6 ? 1.12 : dow === 1 ? 1.18 : dow === 3 ? 1.04 : 0.92;
+    const promoBoost = dom === 1 || dom === 11 || dom === 15 || dom === 25 ? 1.24 : 1.0;
+    const wave = 0.94 + 0.12 * Math.sin((i + 1) * 0.72);
+    dayWeights.push(dowFactor * promoBoost * wave);
+  }
+  const weightSum = dayWeights.reduce((s, w) => s + w, 0) || 1;
+
+  const channelTotals = new Map(items.map(it => [it.key, it.current[metricKey] || 0]));
+
+  return dayWeights.map((w, idx) => {
+    const d = new Date(start.getTime() + idx * 86400000);
+    const mm = String(d.getMonth() + 1).padStart(2, '0');
+    const dd = String(d.getDate()).padStart(2, '0');
+    const point = {
+      date: `${mm}.${dd}`,
+      fullDate: `${d.getFullYear()}-${mm}-${dd}`,
+      total: 0,
+    };
+
+    INFLOW_CHANNELS.forEach((ch, chIdx) => {
+      const baseTotal = channelTotals.get(ch.label) || 0;
+      const microJitter = 0.92 + 0.16 * Math.abs(Math.sin((idx + 2) * (chIdx + 1.3) * 0.65));
+      const val = Math.round((baseTotal * (w / weightSum)) * (totalDays === 1 ? 1 : microJitter));
+      point[ch.label] = val;
+      point.total += val;
+    });
+
+    return point;
   });
 }
 
