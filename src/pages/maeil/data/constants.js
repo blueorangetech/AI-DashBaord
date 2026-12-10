@@ -89,6 +89,33 @@ export const MENU_TREE = [
     ],
   },
   {
+    id: 'communication',
+    label: '커뮤니케이션',
+    icon: 'forum',
+    groups: [
+      {
+        id: 'communication-items',
+        label: '커뮤니케이션',
+        icon: 'forum',
+        flat: true,
+        items: [
+          {
+            id: 'comm-brandsearch',
+            label: '브랜드검색 일정',
+            icon: 'calendar_month',
+            desc: '브랜드라인·기기별 네이버 브랜드검색 계약 기간과 소재 교체 일정을 월간 타임라인으로 관리',
+          },
+          {
+            id: 'comm-board',
+            label: '리포트 게시판',
+            icon: 'description',
+            desc: '매일 업로드되는 데일리 운영 리포트, 규격화된 일일 보고 표 및 광고주 답글 협업 게시판',
+          },
+        ],
+      },
+    ],
+  },
+  {
     id: 'monitoring',
     label: '모니터링',
     icon: 'radar',
@@ -149,33 +176,6 @@ export const MENU_TREE = [
             label: '에셋 라이브러리',
             icon: 'photo_library',
             desc: '매일유업 전용(maeil)으로 저장된 생성·업로드 광고 소재 에셋 관리 및 다운로드',
-          },
-        ],
-      },
-    ],
-  },
-  {
-    id: 'communication',
-    label: '커뮤니케이션',
-    icon: 'forum',
-    groups: [
-      {
-        id: 'communication-items',
-        label: '커뮤니케이션',
-        icon: 'forum',
-        flat: true,
-        items: [
-          {
-            id: 'comm-brandsearch',
-            label: '브랜드검색 일정',
-            icon: 'calendar_month',
-            desc: '상품·기기별 네이버 브랜드검색 계약 기간과 소재 교체 일정을 월간 타임라인으로 관리',
-          },
-          {
-            id: 'comm-board',
-            label: '리포트 게시판',
-            icon: 'description',
-            desc: '매일 업로드되는 데일리 운영 리포트, 규격화된 일일 보고 표 및 광고주 답글 협업 게시판',
           },
         ],
       },

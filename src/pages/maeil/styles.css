@@ -5073,6 +5073,9 @@ body.ml-theme-active {
 
 /* ==================== 7 & 8. 브랜드검색 일정 (월간 타임라인) ==================== */
 .ml-bs-toolbar-panel {
+  position: relative;
+  z-index: 14;
+  overflow: visible;
   padding: 14px 18px;
 }
 

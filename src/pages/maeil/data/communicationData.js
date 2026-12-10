@@ -1,12 +1,12 @@
 // 매일유업 × 셀렉스 커뮤니케이션 샘플 데이터
-// 1) 브랜드검색 일정 (월간 타임라인: 상품 × PC/모바일 계약 기간 & 소재 교체 일정)
+// 1) 브랜드검색 일정 (월간 타임라인: 브랜드라인 × PC/모바일 계약 기간 & 소재 교체 일정)
 // 2) 리포트 게시판 (매일 업로드되는 데일리 리포트, 첨부파일, 규격화된 보고 표, 답글)
 
 export const INITIAL_BRANDSEARCH_CONTRACTS = [
   {
     id: 'bs-01',
     brand: '셀렉스',
-    product: '셀렉스 코어프로틴 프로 304g',
+    brandLine: '프로틴',
     device: 'PC',
     slotType: '라이트형 (PC)',
     startDate: '2026-11-18',
@@ -22,7 +22,7 @@ export const INITIAL_BRANDSEARCH_CONTRACTS = [
   {
     id: 'bs-02',
     brand: '셀렉스',
-    product: '셀렉스 코어프로틴 프로 304g',
+    brandLine: '프로틴',
     device: '모바일',
     slotType: '프리미엄 썸네일형 (MO)',
     startDate: '2026-11-18',
@@ -37,7 +37,7 @@ export const INITIAL_BRANDSEARCH_CONTRACTS = [
   {
     id: 'bs-03',
     brand: '셀렉스',
-    product: '셀렉스 프로핏 웨이프로틴 250ml',
+    brandLine: '프로핏',
     device: '모바일',
     slotType: '프리미엄 동영상형 (MO)',
     startDate: '2026-12-01',
@@ -52,7 +52,7 @@ export const INITIAL_BRANDSEARCH_CONTRACTS = [
   {
     id: 'bs-04',
     brand: '상하',
-    product: '상하목장 유기농 멸균우유 125ml',
+    brandLine: '상하목장',
     device: 'PC',
     slotType: '라이트형 (PC)',
     startDate: '2026-11-15',
@@ -67,7 +67,7 @@ export const INITIAL_BRANDSEARCH_CONTRACTS = [
   {
     id: 'bs-05',
     brand: '상하',
-    product: '상하목장 유기농 멸균우유 125ml',
+    brandLine: '상하목장',
     device: '모바일',
     slotType: '프리미엄 이미지형 (MO)',
     startDate: '2026-12-01',
@@ -82,7 +82,7 @@ export const INITIAL_BRANDSEARCH_CONTRACTS = [
   {
     id: 'bs-06',
     brand: '매일',
-    product: '매일두유 고단백 플레인 190ml',
+    brandLine: '매일두유',
     device: 'PC',
     slotType: '라이트형 (PC)',
     startDate: '2026-12-03',
@@ -97,7 +97,7 @@ export const INITIAL_BRANDSEARCH_CONTRACTS = [
   {
     id: 'bs-07',
     brand: '매일',
-    product: '매일두유 고단백 플레인 190ml',
+    brandLine: '매일두유',
     device: '모바일',
     slotType: '프리미엄 썸네일형 (MO)',
     startDate: '2026-12-03',
@@ -112,7 +112,7 @@ export const INITIAL_BRANDSEARCH_CONTRACTS = [
   {
     id: 'bs-08',
     brand: '썬화이버',
-    product: '썬화이버 당솔브 스틱 30포',
+    brandLine: '당솔브',
     device: '모바일',
     slotType: '라이트형 (MO)',
     startDate: '2026-11-25',
@@ -126,32 +126,32 @@ export const INITIAL_BRANDSEARCH_CONTRACTS = [
   },
   {
     id: 'bs-09',
-    brand: '어메이징 오트',
-    product: '어메이징 오트 바리스타 950ml',
+    brand: '매일',
+    brandLine: '매일우유',
     device: '모바일',
     slotType: '프리미엄 이미지형 (MO)',
     startDate: '2026-12-05',
     endDate: '2026-12-25',
     status: 'active',
-    memo: '홈카페·말차 라떼 시즌 프로모션 집중 구좌',
+    memo: '멸균우유 24입·48입 정기배송 및 연말 홈베이킹 수요 집중 구좌',
     creatives: [
-      { id: 'c-09a', name: '[1차] 핀란드산 귀리 100% 홈카페 라떼', applyDate: '2026-12-05', note: '초기 소재' },
-      { id: 'c-09b', name: '[2차] 어메이징 오트 말차 겨울 한정 레시피', applyDate: '2026-12-15', note: '말차 신소재 교체 예정' },
+      { id: 'c-09a', name: '[1차] 매일우유 멸균 200ml 24팩 네이버 특가', applyDate: '2026-12-05', note: '초기 소재' },
+      { id: 'c-09b', name: '[2차] 겨울방학 쟁여두기 48팩 추가 할인', applyDate: '2026-12-15', note: '시즌 소재 교체 예정' },
     ],
   },
   {
     id: 'bs-10',
-    brand: '페레로로쉐',
-    product: '페레로로쉐 T-24 기프트박스',
+    brand: '앱솔루트',
+    brandLine: '명작',
     device: 'PC',
-    slotType: '프리미엄 시즌형 (PC)',
+    slotType: '프리미엄 브랜드형 (PC)',
     startDate: '2026-12-01',
     endDate: '2026-12-26',
     status: 'active',
-    memo: '크리스마스·연말 기프트 집중 구좌 (12/26 종료 예정)',
+    memo: '신생아·영유아 타겟 브랜드검색 핵심 구좌 (12/26 종료 전 연장 확정 예정)',
     creatives: [
-      { id: 'c-10a', name: '[1차] 골든 홀리데이 기프트 얼리버드', applyDate: '2026-12-01', note: '월초 적용' },
-      { id: 'c-10b', name: '[2차] 크리스마스 당일발송 마감 임박 배너', applyDate: '2026-12-19', note: '배송 마감 집중 교체' },
+      { id: 'c-10a', name: '[1차] 앱솔루트 명작 2FL 3캔 자사몰 단독 혜택', applyDate: '2026-12-01', note: '월초 적용' },
+      { id: 'c-10b', name: '[2차] 연말 육아 응원 6캔+젖병세정제 증정', applyDate: '2026-12-19', note: '연말 프로모션 교체' },
     ],
   },
 ];

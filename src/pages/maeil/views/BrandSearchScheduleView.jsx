@@ -1,9 +1,18 @@
 import { useEffect, useMemo, useState } from 'react';
 import { SingleSelect } from '../components/MultiSelectFilter';
 import { BrandBadge } from '../components/BrandCiVisual';
+import { BRANDS, BRAND_LINES } from '../data/constants';
 import { INITIAL_BRANDSEARCH_CONTRACTS } from '../data/communicationData';
 
-const STORAGE_KEY = 'maeil_brandsearch_schedules_v1';
+const STORAGE_KEY = 'maeil_brandsearch_schedules_v2';
+
+function formatBrandLineLabel(contract) {
+  if (!contract?.brandLine) return contract?.brand || '';
+  if (contract.brand && !contract.brandLine.startsWith(contract.brand)) {
+    return `${contract.brand} · ${contract.brandLine}`;
+  }
+  return contract.brandLine;
+}
 
 // 로컬 KST 기준 오늘 날짜(YYYY-MM-DD)
 function getTodayYmd() {
@@ -64,7 +73,7 @@ export default function BrandSearchScheduleView({ onNotify }) {
   }, [contracts]);
 
   const [brandFilter, setBrandFilter] = useState('all');
-  const [productFilter, setProductFilter] = useState('all');
+  const [brandLineFilter, setBrandLineFilter] = useState('all');
   const [deviceFilter, setDeviceFilter] = useState('all');
   const [searchQuery, setSearchQuery] = useState('');
 
@@ -104,22 +113,28 @@ export default function BrandSearchScheduleView({ onNotify }) {
     return [{ id: 'all', label: '전체 브랜드' }, ...unique.map(b => ({ id: b, label: b }))];
   }, [contracts]);
 
-  const productOptions = useMemo(() => {
+  const brandLineOptions = useMemo(() => {
     const base = brandFilter === 'all' ? contracts : contracts.filter(c => c.brand === brandFilter);
-    const unique = [...new Set(base.map(c => c.product))];
-    return [{ id: 'all', label: '전체 상품' }, ...unique.map(p => ({ id: p, label: p }))];
+    const unique = [...new Set(base.map(c => c.brandLine).filter(Boolean))];
+    return [{ id: 'all', label: '전체 브랜드라인' }, ...unique.map(line => ({ id: line, label: line }))];
   }, [contracts, brandFilter]);
 
   const filteredContracts = useMemo(() => {
     const q = searchQuery.trim().toLowerCase();
     return contracts.filter(c => {
       if (brandFilter !== 'all' && c.brand !== brandFilter) return false;
-      if (productFilter !== 'all' && c.product !== productFilter) return false;
+      if (brandLineFilter !== 'all' && c.brandLine !== brandLineFilter) return false;
       if (deviceFilter !== 'all' && c.device !== deviceFilter) return false;
-      if (q && !c.product.toLowerCase().includes(q) && !c.brand.toLowerCase().includes(q)) return false;
+      if (
+        q &&
+        !(c.brandLine || '').toLowerCase().includes(q) &&
+        !(c.brand || '').toLowerCase().includes(q)
+      ) {
+        return false;
+      }
       return true;
     });
-  }, [contracts, brandFilter, productFilter, deviceFilter, searchQuery]);
+  }, [contracts, brandFilter, brandLineFilter, deviceFilter, searchQuery]);
 
   // 월간 요약 지표 (재계약 임박 · 이달 소재 교체 예정 · 집행 공백)
   const monthSummary = useMemo(() => {
@@ -178,7 +193,7 @@ export default function BrandSearchScheduleView({ onNotify }) {
     setEditingContract({
       id: `bs-${Date.now()}`,
       brand: '매일',
-      product: '',
+      brandLine: '매일우유',
       device: 'PC',
       slotType: '라이트형 (PC)',
       startDate: monthStartStr,
@@ -194,8 +209,8 @@ export default function BrandSearchScheduleView({ onNotify }) {
   const handleSaveContract = e => {
     e.preventDefault();
     if (!editingContract) return;
-    if (!editingContract.product.trim()) {
-      onNotify?.('상품명을 입력해 주세요.');
+    if (!(editingContract.brandLine || '').trim()) {
+      onNotify?.('브랜드라인을 입력해 주세요.');
       return;
     }
     if (editingContract.startDate > editingContract.endDate) {
@@ -204,17 +219,18 @@ export default function BrandSearchScheduleView({ onNotify }) {
     }
     const cleaned = {
       ...editingContract,
-      product: editingContract.product.trim(),
+      brandLine: editingContract.brandLine.trim(),
       creatives: (editingContract.creatives || [])
         .filter(cr => cr.name.trim() && cr.applyDate)
         .sort((a, b) => a.applyDate.localeCompare(b.applyDate)),
     };
+    const displayName = formatBrandLineLabel(cleaned);
     if (isNewMode) {
       setContracts(prev => [cleaned, ...prev]);
-      onNotify?.(`'${cleaned.product} (${cleaned.device})' 브랜드검색 일정을 등록했습니다.`);
+      onNotify?.(`'${displayName} (${cleaned.device})' 브랜드검색 일정을 등록했습니다.`);
     } else {
       setContracts(prev => prev.map(c => (c.id === cleaned.id ? cleaned : c)));
-      onNotify?.(`'${cleaned.product} (${cleaned.device})' 일정과 소재 교체 내역을 저장했습니다.`);
+      onNotify?.(`'${displayName} (${cleaned.device})' 일정과 소재 교체 내역을 저장했습니다.`);
     }
     setEditingContract(null);
   };
@@ -341,16 +357,16 @@ export default function BrandSearchScheduleView({ onNotify }) {
               value={brandFilter}
               onChange={val => {
                 setBrandFilter(val);
-                setProductFilter('all');
+                setBrandLineFilter('all');
               }}
               options={brandOptions}
             />
             <SingleSelect
               compact
-              label="상품 필터"
-              value={productFilter}
-              onChange={setProductFilter}
-              options={productOptions}
+              label="브랜드라인 필터"
+              value={brandLineFilter}
+              onChange={setBrandLineFilter}
+              options={brandLineOptions}
             />
             <div className="ml-segment" role="tablist" aria-label="기기 필터">
               {[
@@ -373,10 +389,10 @@ export default function BrandSearchScheduleView({ onNotify }) {
             <input
               type="search"
               className="ml-inline-search"
-              placeholder="상품명·브랜드 검색"
+              placeholder="브랜드·브랜드라인 검색"
               value={searchQuery}
               onChange={e => setSearchQuery(e.target.value)}
-              aria-label="브랜드검색 상품명 검색"
+              aria-label="브랜드검색 브랜드라인 검색"
             />
             <button type="button" className="ml-btn-primary ml-btn-sm" onClick={openCreateDrawer}>
               <span className="material-symbols-outlined" aria-hidden="true">add</span>
@@ -391,7 +407,7 @@ export default function BrandSearchScheduleView({ onNotify }) {
         <section className="ml-bs-marker-banner" role="status">
           <div className="ml-bs-marker-info">
             <span className="ml-bs-marker-tag">소재 교체 일정</span>
-            <strong>{activeMarker.contract.product} ({activeMarker.contract.device})</strong>
+            <strong>{formatBrandLineLabel(activeMarker.contract)} ({activeMarker.contract.device})</strong>
             <span className="ml-bs-marker-sep">|</span>
             <span>적용일: <strong>{activeMarker.creative.applyDate}</strong></span>
             <span className="ml-bs-marker-sep">|</span>
@@ -427,9 +443,9 @@ export default function BrandSearchScheduleView({ onNotify }) {
 
         <div className="ml-bs-timeline-scroll">
           <div className="ml-bs-timeline" style={{ '--ml-days': daysInMonth }}>
-            {/* 헤더 행: 좌측 상품/기기 + 우측 1일~말일 */}
+            {/* 헤더 행: 좌측 브랜드라인/기기 + 우측 1일~말일 */}
             <div className="ml-bs-grid-head">
-              <div className="ml-bs-col-sticky">상품 · 기기 (PC / 모바일)</div>
+              <div className="ml-bs-col-sticky">브랜드라인 · 기기 (PC / 모바일)</div>
               <div className="ml-bs-days-head">
                 {monthDays.map(d => (
                   <div
@@ -473,7 +489,7 @@ export default function BrandSearchScheduleView({ onNotify }) {
                       <BrandBadge brand={contract.brand} size={24} />
                       <div className="ml-bs-row-meta">
                         <div className="ml-bs-row-title">
-                          <strong>{contract.product}</strong>
+                          <strong>{formatBrandLineLabel(contract)}</strong>
                           <span className={`ml-bs-device-chip ${contract.device === 'PC' ? 'pc' : 'mo'}`}>
                             {contract.device}
                           </span>
@@ -530,7 +546,7 @@ export default function BrandSearchScheduleView({ onNotify }) {
                               openEditDrawer(contract);
                             }
                           }}
-                          title={`${contract.product} (${contract.device}) · 계약 ${contract.startDate} ~ ${contract.endDate}`}
+                          title={`${formatBrandLineLabel(contract)} (${contract.device}) · 계약 ${contract.startDate} ~ ${contract.endDate}`}
                         >
                           <span className="ml-bs-bar-text">
                             {current ? current.name : contract.slotType}
@@ -563,7 +579,7 @@ export default function BrandSearchScheduleView({ onNotify }) {
                                 setActiveMarker({ contract, creative: cr });
                               }}
                               title={`[소재 교체 ${cr.applyDate}] ${cr.name}`}
-                              aria-label={`${contract.product} ${cr.applyDate} 소재 교체: ${cr.name}`}
+                              aria-label={`${formatBrandLineLabel(contract)} ${cr.applyDate} 소재 교체: ${cr.name}`}
                             >
                               <span className="ml-bs-diamond" />
                             </button>
@@ -607,16 +623,22 @@ export default function BrandSearchScheduleView({ onNotify }) {
 
             <form className="ml-side-drawer-body" onSubmit={handleSaveContract}>
               <section className="ml-drawer-group">
-                <h4>1. 상품 · 기기 · 계약 기간</h4>
+                <h4>1. 브랜드 · 브랜드라인 · 기기 · 계약 기간</h4>
                 <div className="ml-form-grid-2">
                   <label className="ml-field">
                     <span>브랜드</span>
                     <input
                       type="text"
+                      list="ml-bs-brand-list"
                       value={editingContract.brand}
                       onChange={e => setEditingContract(prev => ({ ...prev, brand: e.target.value }))}
                       required
                     />
+                    <datalist id="ml-bs-brand-list">
+                      {BRANDS.map(b => (
+                        <option key={b} value={b} />
+                      ))}
+                    </datalist>
                   </label>
                   <label className="ml-field">
                     <span>기기</span>
@@ -631,14 +653,20 @@ export default function BrandSearchScheduleView({ onNotify }) {
                 </div>
 
                 <label className="ml-field">
-                  <span>상품명</span>
+                  <span>브랜드라인</span>
                   <input
                     type="text"
-                    value={editingContract.product}
-                    onChange={e => setEditingContract(prev => ({ ...prev, product: e.target.value }))}
-                    placeholder="예: 셀렉스 코어프로틴 프로 304g"
+                    list="ml-bs-brandline-list"
+                    value={editingContract.brandLine || ''}
+                    onChange={e => setEditingContract(prev => ({ ...prev, brandLine: e.target.value }))}
+                    placeholder="예: 프로틴, 프로핏, 상하목장, 매일두유"
                     required
                   />
+                  <datalist id="ml-bs-brandline-list">
+                    {BRAND_LINES.map(line => (
+                      <option key={line} value={line} />
+                    ))}
+                  </datalist>
                 </label>
 
                 <label className="ml-field">
