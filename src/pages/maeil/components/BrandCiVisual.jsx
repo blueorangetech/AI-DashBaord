@@ -22,7 +22,16 @@ export function BrandBadge({ brand, size = 24 }) {
 }
 
 // 공식 광고 소재 이미지 렌더링 (이미지 미지정·로드 실패 시 브랜드 CI 폴백)
-export default function BrandCiVisual({ brand, brandLine, format, tags = [], image, alt, compact = false }) {
+export default function BrandCiVisual({
+  brand,
+  brandLine,
+  format,
+  tags = [],
+  image,
+  alt,
+  compact = false,
+  cleanPhoto = false,
+}) {
   const [imgFailed, setImgFailed] = useState(false);
   const meta = BRAND_CI_META[brand] || BRAND_CI_META['매일'];
   const lineLabel = brandLine && brandLine !== '미분류(미등록 브랜드)' ? brandLine : brand;
@@ -30,7 +39,7 @@ export default function BrandCiVisual({ brand, brandLine, format, tags = [], ima
 
   if (showPhoto) {
     return (
-      <div className={`ml-ci-visual has-photo${compact ? ' compact' : ''}`}>
+      <div className={`ml-ci-visual has-photo${compact ? ' compact' : ''}${cleanPhoto ? ' clean' : ''}`}>
         <img
           src={image}
           alt={alt || `${lineLabel} 광고 소재`}
@@ -38,19 +47,23 @@ export default function BrandCiVisual({ brand, brandLine, format, tags = [], ima
           loading="lazy"
           onError={() => setImgFailed(true)}
         />
-        <div className="ml-ci-photo-scrim" aria-hidden="true" />
-        <div className="ml-ci-top">
-          <span className="ml-ci-tag" style={{ background: `${meta.bg}d9` }}>{lineLabel}</span>
-          {format && <span className="ml-ci-format">{format}</span>}
-        </div>
-        {tags.length > 0 && (
-          <div className="ml-ci-bottom">
-            <div className="ml-ci-tags">
-              {tags.slice(0, compact ? 2 : 3).map(t => (
-                <span key={t}>{t}</span>
-              ))}
+        {!cleanPhoto && (
+          <>
+            <div className="ml-ci-photo-scrim" aria-hidden="true" />
+            <div className="ml-ci-top">
+              <span className="ml-ci-tag" style={{ background: `${meta.bg}d9` }}>{lineLabel}</span>
+              {format && <span className="ml-ci-format">{format}</span>}
             </div>
-          </div>
+            {tags.length > 0 && (
+              <div className="ml-ci-bottom">
+                <div className="ml-ci-tags">
+                  {tags.slice(0, compact ? 2 : 3).map(t => (
+                    <span key={t}>{t}</span>
+                  ))}
+                </div>
+              </div>
+            )}
+          </>
         )}
       </div>
     );

@@ -24,6 +24,7 @@ import KeywordAdView from './views/KeywordAdView';
 import ProductAdView from './views/ProductAdView';
 import CreativeAdView from './views/CreativeAdView';
 import IntegratedSalesView from './views/IntegratedSalesView';
+import ProductSalesView from './views/ProductSalesView';
 import ConsumerAnalysisView from './views/ConsumerAnalysisView';
 import AiDataChatView from './views/AiDataChatView';
 import CompetitorMonitorView from './views/CompetitorMonitorView';
@@ -199,6 +200,8 @@ export default function MaeilDashboard() {
         return <CreativeAdView {...sharedViewProps} />;
       case 'sales-integrated':
         return <IntegratedSalesView {...sharedViewProps} />;
+      case 'sales-product':
+        return <ProductSalesView {...sharedViewProps} />;
       case 'sales-consumer':
         return <ConsumerAnalysisView {...sharedViewProps} />;
       case 'ai-chat':

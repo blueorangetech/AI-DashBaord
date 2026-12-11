@@ -65,6 +65,12 @@ export const MENU_TREE = [
             desc: '매일유업·셀렉스의 목표 달성률과 네이버 스토어·자사몰 실매출 비교',
           },
           {
+            id: 'sales-product',
+            label: '상품별 분석',
+            icon: 'inventory_2',
+            desc: '월별 방문분석 매출 성과 추이, 브랜드·브랜드라인별 유입경로 분석 및 브랜드별 AI 성과 분석',
+          },
+          {
             id: 'sales-consumer',
             label: '소비자 분석',
             icon: 'groups',

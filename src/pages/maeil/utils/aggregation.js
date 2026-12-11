@@ -394,6 +394,110 @@ export function buildInflowDailyTrend(rows, periodStart, periodEnd, metricKey = 
   });
 }
 
+// 실 매출 분석 > 상품별 분석: 월별 방문분석 매출 성과 추이 (2026 vs 2025)
+export function buildMonthlyVisitSalesTrend(rows) {
+  const baseTrend = buildMonthlyTrend(rows);
+  return baseTrend.map((m, idx) => {
+    // 상품 상세 방문자수(유기·광고 합산 방문수) 모델링: 클릭 + 오가닉 방문 배수 적용
+    const organicFactorCurr = 2.65 + 0.14 * Math.sin((idx + 1) * 0.7);
+    const organicFactorPrev = 2.52 + 0.12 * Math.sin((idx + 1) * 0.7);
+    const currVisits = Math.max(m.currOrders * 4, Math.round(m.currClicks * organicFactorCurr));
+    const prevVisits = Math.max(m.prevOrders * 4, Math.round(m.prevClicks * organicFactorPrev));
+    const currVisitCvr = currVisits ? Number(((m.currOrders / currVisits) * 100).toFixed(2)) : 0;
+    const prevVisitCvr = prevVisits ? Number(((m.prevOrders / prevVisits) * 100).toFixed(2)) : 0;
+
+    return {
+      ...m,
+      currVisits,
+      prevVisits,
+      currVisitCvr,
+      prevVisitCvr,
+    };
+  });
+}
+
+function hashSeed(text) {
+  let h = 0;
+  for (let i = 0; i < text.length; i += 1) {
+    h = (h * 31 + text.charCodeAt(i)) % 1000003;
+  }
+  return h;
+}
+
+// 실 매출 분석 > 상품별 분석: 브랜드 / 브랜드라인별 7대 유입경로 누적 데이터
+export function buildInflowByDimension(
+  rows,
+  dimensionKey = 'brand',
+  metricKey = 'actualRevenue',
+  maxItems = 12
+) {
+  const grouped = new Map();
+  for (const row of rows) {
+    const rawKey = row[dimensionKey] || '미분류(미등록 브랜드)';
+    const label = rawKey === '미분류(미등록 브랜드)' ? '미분류' : rawKey;
+    if (!grouped.has(label)) {
+      grouped.set(label, { label, rawKey, rows: [], total: 0 });
+    }
+    const entry = grouped.get(label);
+    entry.rows.push(row);
+    entry.total += row[metricKey] || 0;
+  }
+
+  const sorted = [...grouped.values()]
+    .filter(item => item.total > 0)
+    .sort((a, b) => b.total - a.total)
+    .slice(0, maxItems);
+
+  return sorted.map(item => {
+    const seed = hashSeed(`${dimensionKey}:${item.label}`);
+    const channelTotals = new Map(INFLOW_CHANNELS.map(ch => [ch.label, 0]));
+
+    for (const row of item.rows) {
+      const baseShares = INFLOW_SHARE_BY_CHANNEL[row.channel] || INFLOW_SHARE_BY_CHANNEL.스토어;
+      const weighted = INFLOW_CHANNELS.map((ch, chIdx) => {
+        const baseW = baseShares[ch.label]?.curr || 0;
+        const delta = 0.84 + ((seed + chIdx * 37) % 33) / 100; // 0.84 ~ 1.16 브랜드별 고유 유입 믹스 편차
+        return { label: ch.label, weight: baseW * delta };
+      });
+      const weightSum = weighted.reduce((s, w) => s + w.weight, 0) || 1;
+      const rowVal = row[metricKey] || 0;
+
+      weighted.forEach(w => {
+        const prev = channelTotals.get(w.label) || 0;
+        channelTotals.set(w.label, prev + Math.round((rowVal * w.weight) / weightSum));
+      });
+    }
+
+    // 반올림 오차를 최대 유입경로에 보정해 항목 합계 정합성 유지
+    let sumAllocated = 0;
+    let maxChannel = INFLOW_CHANNELS[0].label;
+    let maxVal = -1;
+    INFLOW_CHANNELS.forEach(ch => {
+      const v = channelTotals.get(ch.label) || 0;
+      sumAllocated += v;
+      if (v > maxVal) {
+        maxVal = v;
+        maxChannel = ch.label;
+      }
+    });
+    channelTotals.set(maxChannel, Math.max(0, (channelTotals.get(maxChannel) || 0) + (item.total - sumAllocated)));
+
+    const point = {
+      label: item.label,
+      rawKey: item.rawKey,
+      total: item.total,
+      topChannel: maxChannel,
+      topChannelShare: item.total ? ((channelTotals.get(maxChannel) || 0) / item.total) * 100 : 0,
+    };
+
+    INFLOW_CHANNELS.forEach(ch => {
+      point[ch.label] = channelTotals.get(ch.label) || 0;
+    });
+
+    return point;
+  });
+}
+
 export function buildFilterSummaryText(filters) {
   const parts = [];
   if (filters.business.length) parts.push(`사업구분: ${filters.business.join(', ')}`);

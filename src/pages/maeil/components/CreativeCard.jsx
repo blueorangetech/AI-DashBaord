@@ -12,7 +12,7 @@ import {
 } from '../utils/format';
 
 // 사람인 소재리포트 3D Flip 카드 규격 (1열 4개 배치 + 핵심 지표 가독성 강화)
-export default function CreativeCard({ item, hasCompare, compareShort }) {
+export default function CreativeCard({ item, hasCompare, compareShort, onSelectForAb }) {
   const [isFlipped, setIsFlipped] = useState(false);
 
   const toggleFlip = e => {
@@ -47,6 +47,7 @@ export default function CreativeCard({ item, hasCompare, compareShort }) {
               image={item.imageType === '이미지없음' ? null : item.image}
               alt={item.title}
               compact
+              cleanPhoto
             />
           </div>
 
@@ -63,13 +64,14 @@ export default function CreativeCard({ item, hasCompare, compareShort }) {
 
             {/* 7대 표준 소재 속성 (소재포맷 / 소재규격 / 브랜드 / 브랜드라인 / USP / 소재구분 / 이미지구분) */}
             <div className="ml-cr-attr-grid" aria-label="소재 분류 속성">
+              <span className="ml-cr-attr-chip brand" title="브랜드 / 브랜드라인">
+                {item.brand} · {brandLineDisplay}
+              </span>
               <span className="ml-cr-attr-chip primary" title="USP">USP · {item.usp}</span>
               <span className="ml-cr-attr-chip teal" title="소재구분">{item.creativeType}</span>
               <span className="ml-cr-attr-chip" title="이미지구분">{item.imageType}</span>
-              <span className="ml-cr-attr-chip" title="소재포맷">{item.creativeFormat || item.format}</span>
-              <span className="ml-cr-attr-chip" title="소재규격">{item.creativeSpec}</span>
-              <span className="ml-cr-attr-chip brand" title="브랜드 / 브랜드라인">
-                {item.brand} / {brandLineDisplay}
+              <span className="ml-cr-attr-chip" title="소재포맷 · 규격">
+                {item.creativeFormat || item.format} ({item.creativeSpec})
               </span>
             </div>
 
@@ -123,9 +125,23 @@ export default function CreativeCard({ item, hasCompare, compareShort }) {
             </div>
           </div>
 
-          <button type="button" className="ml-cr-footer" onClick={toggleFlip}>
-            당기·비교기 전체 지표 보기 (10개)
-          </button>
+          <div className="ml-cr-footer-group">
+            <button type="button" className="ml-cr-footer" onClick={toggleFlip}>
+              당기·비교기 전체 지표 (10개)
+            </button>
+            {onSelectForAb && (
+              <button
+                type="button"
+                className="ml-cr-footer ab"
+                onClick={e => {
+                  e.stopPropagation();
+                  onSelectForAb(item);
+                }}
+              >
+                A/B 비교
+              </button>
+            )}
+          </div>
         </div>
 
         {/* 뒷면: 당기 vs 비교기 vs 증감 10개 전체 지표 */}

@@ -11,6 +11,7 @@ import {
   LabelList,
 } from 'recharts';
 import CreativeCard from '../components/CreativeCard';
+import CreativeAbCompareSection from '../components/CreativeAbCompareSection';
 import BrandCiVisual from '../components/BrandCiVisual';
 import MediaLogo from '../components/MediaLogo';
 import { SingleSelect } from '../components/MultiSelectFilter';
@@ -113,10 +114,18 @@ export default function CreativeAdView({
   onNotify,
   onAskAi,
 }) {
+  const [activeTab, setActiveTab] = useState('overview'); // 'overview' | 'ab-compare'
+  const [selectedAbCreativeId, setSelectedAbCreativeId] = useState(null);
   const [attrDimension, setAttrDimension] = useState('usp');
   const [attrMetric, setAttrMetric] = useState('roas');
   const [sortBy, setSortBy] = useState('spend');
   const [showAll, setShowAll] = useState(false);
+
+  const handleSelectForAb = item => {
+    setSelectedAbCreativeId(item.id);
+    setActiveTab('ab-compare');
+    onNotify?.(`'${item.title}' 소재를 A/B 소재 분석(소재 A)에 적용했습니다.`);
+  };
 
   const activeDim = ATTR_DIMENSIONS.find(d => d.id === attrDimension) || ATTR_DIMENSIONS[0];
   const activeAttrMetric = ATTR_METRICS.find(m => m.id === attrMetric) || ATTR_METRICS[0];
@@ -264,19 +273,19 @@ export default function CreativeAdView({
     const byTagGroup = [
       {
         id: 'cluster-lowsugar',
-        label: '저당 · 기능성 USP 고효율 그룹',
-        sample: winners.find(w => w.usp === '저당') || winners[0],
-        tags: ['#USP:저당', '#정보전달형', '#네이티브형', '#WPI·구아검'],
+        label: '셀렉스 프로핏 · 저당·고단백 25g 운동·식단 그룹',
+        sample: winners.find(w => w.id === 'cr06') || winners.find(w => w.usp === '저당') || winners[0],
+        tags: ['#당함유0%', '#단백질25g', '#오운완·러닝', '#탄단지밸런스'],
         items: winners.filter(w => w.usp === '저당' || w.usp === '식단관리'),
-        nextTest: '저당·식단관리 USP의 ROAS·CVR 우위가 뚜렷합니다. 첫 3초 내 당류 0g·단백질 함량 수치를 강조한 9:16 숏폼 + 연출컷 변형 A/B 테스트를 우선 권장합니다.',
+        nextTest: '저당·식단관리 USP의 ROAS·CVR 우위가 뚜렷합니다. 당 0%·단백질 25g 수치와 계란 3개 비교 같은 직관적 1:1 비주얼을 9:16 숏폼으로 확장한 A/B 테스트를 우선 권장합니다.',
       },
       {
         id: 'cluster-meal',
-        label: '식사대용 · 멀티팩 혜택 소구 그룹',
-        sample: winners.find(w => w.usp === '식사대용') || winners[1] || winners[0],
-        tags: ['#USP:식사대용', '#프로모션형', '#카탈로그·컬렉션', '#대용량특가'],
-        items: winners.filter(w => w.usp === '식사대용' || w.usp === '맛' || w.usp === '카페'),
-        nextTest: '제품단체컷·연출컷 기반 멀티팩(24입·3캔)의 전환 규모가 우수합니다. 개당 환산 단가 배지와 정기배송 할인 문구를 1:1 카탈로그·스페셜DA에 동시 적용하는 후속 테스트를 권장합니다.',
+        label: '셀렉스 프로틴 · 근력 개선·간편한끼 기능성 그룹',
+        sample: winners.find(w => w.id === 'cr01') || winners.find(w => w.usp === '식사대용') || winners[1] || winners[0],
+        tags: ['#근력부족', '#식약처기능성인정', '#누적리뷰7만', '#간편한끼'],
+        items: winners.filter(w => w.usp === '식사대용' || w.usp === '트렌드' || w.usp === '카페'),
+        nextTest: '건강검진 근력부족·부모님 선물·직장인 간편한끼 등 구체적 상황 연출컷의 전환 효율이 우수합니다. 누적리뷰 7만+ 신뢰 배지와 식약처 기능성 인정 카피를 결합한 후속 테스트를 권장합니다.',
       },
     ].filter(g => g.items.length > 0 && g.sample);
 
@@ -334,7 +343,50 @@ export default function CreativeAdView({
 
   return (
     <div className="ml-view">
-      {/* 1. 소재 특성별 성과 (분류·지표 선택 + 가로 막대그래프 + 합산 실적 Hover 툴팁) */}
+      {/* 광고 소재 분석 서브 탭 (소재 성과 분석 / A/B 소재 분석) */}
+      <div className="ml-ab-subtab-bar">
+        <div className="ml-segment ml-segment-lg" role="tablist" aria-label="광고 소재 분석 모드">
+          <button
+            type="button"
+            role="tab"
+            aria-selected={activeTab === 'overview'}
+            className={activeTab === 'overview' ? 'active' : ''}
+            onClick={() => setActiveTab('overview')}
+          >
+            <span className="material-symbols-outlined" aria-hidden="true">palette</span>
+            소재 성과 분석
+          </button>
+          <button
+            type="button"
+            role="tab"
+            aria-selected={activeTab === 'ab-compare'}
+            className={activeTab === 'ab-compare' ? 'active' : ''}
+            onClick={() => setActiveTab('ab-compare')}
+          >
+            <span className="material-symbols-outlined" aria-hidden="true">compare</span>
+            소재 변경 &amp; A/B 소재 분석
+          </button>
+        </div>
+        <span className="ml-pill">
+          {activeTab === 'overview'
+            ? `조회 소재 ${enrichedCreatives.length}개`
+            : '1:1 소재 변경 · AI 비교 진단'}
+        </span>
+      </div>
+
+      {activeTab === 'ab-compare' ? (
+        <CreativeAbCompareSection
+          creatives={enrichedCreatives}
+          initialCreativeAId={selectedAbCreativeId}
+          periodLabel={periodLabel}
+          compareLabel={compareLabel}
+          filterSummary={filterSummary}
+          onNotify={onNotify}
+          onAskAi={onAskAi}
+        />
+      ) : (
+        <>
+          {/* 1. 소재 특성별 성과 (분류·지표 선택 + 가로 막대그래프 + 합산 실적 Hover 툴팁) */}
       <section className="ml-panel">
         <div className="ml-panel-head">
           <div>
@@ -485,6 +537,7 @@ export default function CreativeAdView({
                   image={cluster.sample.image}
                   alt={cluster.sample.title}
                   compact
+                  cleanPhoto
                 />
               </div>
               <div className="ml-ai-creative-info">
@@ -556,6 +609,7 @@ export default function CreativeAdView({
               item={item}
               hasCompare={hasCompare}
               compareShort={compareShort}
+              onSelectForAb={handleSelectForAb}
             />
           ))}
         </div>
@@ -622,6 +676,8 @@ export default function CreativeAdView({
           </table>
         </div>
       </section>
+        </>
+      )}
     </div>
   );
 }
